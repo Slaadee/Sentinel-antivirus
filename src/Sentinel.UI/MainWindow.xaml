@@ -6,12 +6,29 @@
       <TextBlock Text="BOUCLIER  •  COCKPIT  •  STUDIO  •  COMPTE" Foreground="#9CA3AF" Margin="0,4,0,24"/>
     </StackPanel>
     <Border Grid.Row="1" Background="#151D31" CornerRadius="16" Padding="24">
-      <StackPanel VerticalAlignment="Center">
-        <TextBlock Text="Fondations en cours de construction" FontSize="24" FontWeight="SemiBold"/>
+      <StackPanel>
+        <TextBlock Text="Cockpit système" FontSize="24" FontWeight="SemiBold"/>
         <TextBlock Text="État du service Sentinel Core" Foreground="#CBD5E1" Margin="0,18,0,4"/>
         <TextBlock x:Name="ServiceStatusText" Text="Vérification…" FontSize="18" FontWeight="SemiBold" Foreground="#FBBF24"/>
-        <TextBlock Text="Le cockpit matériel et le moteur d'analyse ne sont pas encore implémentés." Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,16,0,0"/>
-        <TextBlock Text="Cette version est un squelette de développement, pas une protection antivirus." Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,8,0,0"/>
+        <UniformGrid Columns="2" Margin="0,28,0,0">
+          <Border Background="#202B43" CornerRadius="12" Padding="18" Margin="0,0,10,10">
+            <StackPanel>
+              <TextBlock Text="PROCESSEUR" Foreground="#9CA3AF" FontSize="12" FontWeight="SemiBold"/>
+              <TextBlock x:Name="CpuValueText" Text="—" FontSize="32" FontWeight="Bold" Margin="0,6,0,0"/>
+              <TextBlock Text="Utilisation totale" Foreground="#9CA3AF" FontSize="12"/>
+            </StackPanel>
+          </Border>
+          <Border Background="#202B43" CornerRadius="12" Padding="18" Margin="10,0,0,10">
+            <StackPanel>
+              <TextBlock Text="MÉMOIRE VIVE" Foreground="#9CA3AF" FontSize="12" FontWeight="SemiBold"/>
+              <TextBlock x:Name="MemoryValueText" Text="—" FontSize="32" FontWeight="Bold" Margin="0,6,0,0"/>
+              <TextBlock Text="Mémoire physique utilisée" Foreground="#9CA3AF" FontSize="12"/>
+            </StackPanel>
+          </Border>
+        </UniformGrid>
+        <TextBlock x:Name="LastUpdatedText" Text="En attente de mesures…" Foreground="#9CA3AF" Margin="0,12,0,0"/>
+        <TextBlock Text="GPU, températures, stockage et réseau seront ajoutés dans les prochaines étapes." Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,24,0,0"/>
+        <TextBlock Text="Version de développement : aucune protection antivirus active pour le moment." Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,8,0,0"/>
       </StackPanel>
     </Border>
   </Grid>
