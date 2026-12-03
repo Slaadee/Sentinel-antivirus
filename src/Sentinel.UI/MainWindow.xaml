@@ -1,0 +1,16 @@
+<Window x:Class="Sentinel.UI.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Sentinel" Height="720" Width="1120" MinHeight="600" MinWidth="900" Background="#0B1020" Foreground="#F3F4F6">
+  <Grid Margin="28">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <StackPanel>
+      <TextBlock Text="SENTINEL" FontSize="30" FontWeight="Bold"/>
+      <TextBlock Text="BOUCLIER  •  COCKPIT  •  STUDIO  •  COMPTE" Foreground="#9CA3AF" Margin="0,4,0,24"/>
+    </StackPanel>
+    <Border Grid.Row="1" Background="#151D31" CornerRadius="16" Padding="24">
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="Fondations en cours de construction" FontSize="24" FontWeight="SemiBold"/>
+        <TextBlock Text="Le service Sentinel Core n'exécute encore aucune analyse ni surveillance." Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,12,0,0"/>
+        <TextBlock Text="Cette version est un squelette de développement, pas une protection antivirus." Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,8,0,0"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
