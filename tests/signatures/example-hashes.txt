@@ -1,0 +1,2 @@
+# Example file only. Add a known SHA-256 digest here when testing locally.
+# One 64-character hexadecimal SHA-256 digest per line.

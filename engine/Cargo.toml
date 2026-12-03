@@ -1,0 +1,16 @@
+[package]
+name = "sentinel-scanner"
+version = "0.1.0"
+edition = "2021"
+description = "Read-only SHA-256 signature scanner prototype for Sentinel Antivirus"
+license = "UNLICENSED"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+walkdir = "2.5"
+
+[dev-dependencies]
+tempfile = "3.13"
