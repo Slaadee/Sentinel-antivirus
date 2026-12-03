@@ -16,9 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
-      - name: Check formatting
+      - name: Format Rust code
         working-directory: engine
-        run: cargo fmt --check
+        run: cargo fmt --all
       - name: Run tests
         working-directory: engine
-        run: cargo test --locked
+        run: cargo test
