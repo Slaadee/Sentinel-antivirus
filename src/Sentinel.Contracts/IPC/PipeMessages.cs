@@ -11,4 +11,4 @@ public sealed record PipeResponse(
     bool Success,
     string Status,
     DateTimeOffset? StartedAtUtc = null,
-    string? Error = null);
+    string? Error = null,\n    Sentinel.Contracts.Monitoring.SystemSnapshot? Snapshot = null);
