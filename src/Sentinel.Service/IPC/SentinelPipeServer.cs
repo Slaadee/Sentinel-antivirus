@@ -55,7 +55,8 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger)
             var handle = NativeMethods.CreateNamedPipe(
                 $@"\\.\pipe\{PipeName}",
                 NativeMethods.PipeAccessDuplex | NativeMethods.FileFlagOverlapped,
-                NativeMethods.PipeTypeByte | NativeMethods.PipeReadModeByte | NativeMethods.PipeWait,
+                NativeMethods.PipeTypeByte | NativeMethods.PipeReadModeByte | NativeMethods.PipeWait |
+                NativeMethods.PipeRejectRemoteClients,
                 1, MaxMessageBytes, MaxMessageBytes, 0, ref attributes);
 
             if (handle.IsInvalid)
@@ -115,6 +116,7 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger)
         internal const uint PipeTypeByte = 0x00000000;
         internal const uint PipeReadModeByte = 0x00000000;
         internal const uint PipeWait = 0x00000000;
+        internal const uint PipeRejectRemoteClients = 0x00000008;
 
         [StructLayout(LayoutKind.Sequential)]
         internal struct SecurityAttributes
