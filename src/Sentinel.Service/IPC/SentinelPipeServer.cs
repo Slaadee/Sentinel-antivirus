@@ -60,7 +60,7 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger)
             PipeOptions.Asynchronous,
             inBufferSize: 4096,
             outBufferSize: 4096,
-            security);
+            pipeSecurity: security);
     }
 
     private async Task HandleClientAsync(NamedPipeServerStream pipe, CancellationToken cancellationToken)
