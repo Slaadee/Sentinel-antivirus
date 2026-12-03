@@ -33,7 +33,7 @@ struct Args {
     format: OutputFormat,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Copy, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Verdict {
     KnownSignatureMatch,
@@ -249,7 +249,7 @@ mod tests {
         let hash = sha256_file(&file_path).unwrap();
         assert_eq!(
             hash,
-            "0b9a0c5c7b4e7d30f9d7c4f5d4a9e4c4a8e5d0a9b5e8d0c2b5a7e3d5c9f8a1b2c".to_string()
+            "169b77d99f510ef28dd33a52d72967a375854cabe69c2a0333a13ee4926183c5".to_string()
         );
     }
 
