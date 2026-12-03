@@ -4,12 +4,12 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 using System.Text;
 using System.Text.Json;
-using Sentinel.Contracts.IPC;
+using Sentinel.Contracts.IPC;\nusing Sentinel.Service.Monitoring;
 
 namespace Sentinel.Service.IPC;
 
 /// <summary>Local named-pipe endpoint. Protocol v1 exposes read-only status only.</summary>
-internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger)
+internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger, WindowsMetricsMonitor metrics)
 {
     internal const string PipeName = "Sentinel.Core.v1";
     private const int MaxMessageBytes = 4096;
@@ -95,7 +95,7 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger)
             {
                 var request = JsonSerializer.Deserialize<PipeRequest>(buffer.AsSpan(0, length), JsonOptions);
                 response = request is { Version: 1, Operation: "status" }
-                    ? new PipeResponse(1, true, "running")
+                    ? new PipeResponse(1, true, "running", Snapshot: metrics.Latest)
                     : new PipeResponse(1, false, "rejected", Error: "Unsupported protocol request");
             }
             catch (JsonException)
