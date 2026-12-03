@@ -125,6 +125,26 @@ fn scan_one(path: &Path, signatures: &HashSet<String>) -> FileResult {
 }
 
 fn scan_path(path: &Path, signatures: &HashSet<String>) -> Vec<FileResult> {
+    match std::fs::symlink_metadata(path) {
+        Ok(metadata) if metadata.file_type().is_symlink() => {
+            return vec![FileResult {
+                path: path.display().to_string(),
+                sha256: None,
+                verdict: Verdict::ScanError,
+                error: Some("symbolic links are not scanned".to_string()),
+            }];
+        }
+        Err(error) => {
+            return vec![FileResult {
+                path: path.display().to_string(),
+                sha256: None,
+                verdict: Verdict::ScanError,
+                error: Some(error.to_string()),
+            }];
+        }
+        _ => {}
+    }
+
     if path.is_file() {
         return vec![scan_one(path, signatures)];
     }
