@@ -5,12 +5,12 @@
 > **Development scaffold only. Sentinel is not an operational antivirus and does not yet protect a PC. Do not replace Microsoft Defender or an established security product with it.**
 
 ## Stack
-C# / .NET 10 LTS, WPF, .NET Worker Service, shared module contracts, ASP.NET Core overlay server bound to 127.0.0.1. See [technical baseline](docs/TECHNICAL_BASELINE.md) and [dependency register](docs/DEPENDENCIES.md).
+C# / .NET 10 LTS, WPF, .NET Worker Service, shared module contracts, ASP.NET Core overlay server bound to 127.0.0.1. See [technical baseline](docs/TECHNICAL_BASELINE.md), [dependency register](docs/DEPENDENCIES.md), and [proposed VPN roadmap](docs/ROADMAP_VPN.md).
 
 ## Repository
 - src/: V3 .NET solution (being built incrementally)
 - engine/: legacy Rust read-only SHA-256 proof-of-concept; not the V3 scanning engine
-- docs/: requirements, architecture, security and dependency records
+- docs/: requirements, architecture, security, dependency records, and future module roadmaps
 - tests/: safe test strategy
 
 ## Safety
