@@ -1,4 +1,5 @@
 using Serilog;
+using Sentinel.Service.IPC;
 
 var logDirectory = Path.Combine(
     Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
@@ -18,6 +19,7 @@ try
     var builder = Host.CreateApplicationBuilder(args);
     builder.Services.AddWindowsService(options => options.ServiceName = "Sentinel Core");
     builder.Services.AddSerilog();
+    builder.Services.AddSingleton<SentinelPipeServer>();
     builder.Services.AddHostedService<SentinelWorker>();
     await builder.Build().RunAsync();
 }
@@ -31,15 +33,17 @@ finally
 }
 
 /// <summary>
-/// Host-only milestone. No sensor polling, scanning, privileged access or remediation
-/// is performed by this worker yet.
+/// Hosts the restricted local IPC endpoint. This milestone exposes read-only status only;
+/// hardware monitoring, scanning and remediation are not implemented yet.
 /// </summary>
-internal sealed class SentinelWorker(ILogger<SentinelWorker> logger) : BackgroundService
+internal sealed class SentinelWorker(
+    ILogger<SentinelWorker> logger,
+    SentinelPipeServer pipeServer) : BackgroundService
 {
     protected override Task ExecuteAsync(CancellationToken stoppingToken)
     {
         logger.LogInformation("Sentinel Core started at {StartedAtUtc}", DateTimeOffset.UtcNow);
-        return Task.Delay(Timeout.Infinite, stoppingToken);
+        return pipeServer.RunAsync(stoppingToken);
     }
 
     public override Task StopAsync(CancellationToken cancellationToken)
