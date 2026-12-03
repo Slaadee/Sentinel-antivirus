@@ -4,7 +4,8 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 using System.Text;
 using System.Text.Json;
-using Sentinel.Contracts.IPC;\nusing Sentinel.Service.Monitoring;
+using Sentinel.Contracts.IPC;
+using Sentinel.Service.Monitoring;
 
 namespace Sentinel.Service.IPC;
 
