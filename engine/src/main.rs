@@ -18,7 +18,11 @@ enum OutputFormat {
 }
 
 #[derive(Debug, Parser)]
-#[command(name = "sentinel-scanner", version, about = "Read-only SHA-256 scanner prototype")]
+#[command(
+    name = "sentinel-scanner",
+    version,
+    about = "Read-only SHA-256 scanner prototype"
+)]
 struct Args {
     /// File or directory to scan.
     #[arg(long)]
@@ -207,7 +211,10 @@ fn make_report(results: Vec<FileResult>) -> ScanReport {
 fn print_report(report: &ScanReport, format: OutputFormat) {
     match format {
         OutputFormat::Json => {
-            println!("{}", serde_json::to_string_pretty(report).expect("report serializes"));
+            println!(
+                "{}",
+                serde_json::to_string_pretty(report).expect("report serializes")
+            );
         }
         OutputFormat::Text => {
             println!("Sentinel Scanner v{}", report.version);
