@@ -1,16 +1,14 @@
+using System.ComponentModel;
 using System.IO.Pipes;
-using System.Security.AccessControl;
-using System.Security.Principal;
+using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
 using System.Text;
 using System.Text.Json;
 using Sentinel.Contracts.IPC;
 
 namespace Sentinel.Service.IPC;
 
-/// <summary>
-/// Local named-pipe endpoint. The only supported operation is read-only status.
-/// No caller-provided command, path, process name, or shell content is ever executed.
-/// </summary>
+/// <summary>Local named-pipe endpoint. Protocol v1 exposes read-only status only.</summary>
 internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger)
 {
     internal const string PipeName = "Sentinel.Core.v1";
@@ -27,10 +25,7 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger)
                 await pipe.WaitForConnectionAsync(stoppingToken);
                 await HandleClientAsync(pipe, stoppingToken);
             }
-            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
-            {
-                break;
-            }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { break; }
             catch (Exception exception)
             {
                 logger.LogWarning(exception, "Sentinel IPC client session failed");
@@ -41,46 +36,58 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger)
 
     private static NamedPipeServerStream CreateServer()
     {
-        var security = new PipeSecurity();
-        security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
-        security.AddAccessRule(new PipeAccessRule(
-            new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null),
-            PipeAccessRights.FullControl,
-            AccessControlType.Allow));
-        security.AddAccessRule(new PipeAccessRule(
-            new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null),
-            PipeAccessRights.ReadWrite,
-            AccessControlType.Allow));
+        // SYSTEM owns the service endpoint; authenticated local users may query status.
+        // No privileged or mutating operation is exposed by this protocol version.
+        const string sddl = "D:P(A;;GA;;;SY)(A;;GRGW;;;AU)";
+        if (!NativeMethods.ConvertStringSecurityDescriptorToSecurityDescriptor(
+                sddl, 1, out var descriptor, out _))
+            throw new Win32Exception(Marshal.GetLastWin32Error());
 
-        return NamedPipeServerStreamAcl.Create(
-            PipeName,
-            PipeDirection.InOut,
-            maxNumberOfServerInstances: 1,
-            PipeTransmissionMode.Byte,
-            PipeOptions.Asynchronous,
-            inBufferSize: 4096,
-            outBufferSize: 4096,
-            pipeSecurity: security);
+        try
+        {
+            var attributes = new NativeMethods.SecurityAttributes
+            {
+                Length = Marshal.SizeOf<NativeMethods.SecurityAttributes>(),
+                SecurityDescriptor = descriptor,
+                InheritHandle = false
+            };
+
+            var handle = NativeMethods.CreateNamedPipe(
+                $@"\\.\pipe\{PipeName}",
+                NativeMethods.PipeAccessDuplex | NativeMethods.FileFlagOverlapped,
+                NativeMethods.PipeTypeByte | NativeMethods.PipeReadModeByte | NativeMethods.PipeWait,
+                1, MaxMessageBytes, MaxMessageBytes, 0, ref attributes);
+
+            if (handle.IsInvalid)
+            {
+                var error = Marshal.GetLastWin32Error();
+                handle.Dispose();
+                throw new Win32Exception(error);
+            }
+
+            return new NamedPipeServerStream(PipeDirection.InOut, isAsync: true,
+                isConnected: false, safePipeHandle: handle);
+        }
+        finally
+        {
+            _ = NativeMethods.LocalFree(descriptor);
+        }
     }
 
-    private async Task HandleClientAsync(NamedPipeServerStream pipe, CancellationToken cancellationToken)
+    private async Task HandleClientAsync(NamedPipeServerStream pipe, CancellationToken token)
     {
         var buffer = new byte[MaxMessageBytes];
         var length = 0;
-
         while (length < buffer.Length)
         {
-            var read = await pipe.ReadAsync(buffer.AsMemory(length, 1), cancellationToken);
-            if (read == 0 || buffer[length] == (byte)'\n')
-                break;
+            var read = await pipe.ReadAsync(buffer.AsMemory(length, 1), token);
+            if (read == 0 || buffer[length] == (byte)'\n') break;
             length += read;
         }
 
         PipeResponse response;
         if (length == 0 || length >= MaxMessageBytes)
-        {
             response = new PipeResponse(1, false, "rejected", Error: "Invalid or oversized request");
-        }
         else
         {
             try
@@ -96,9 +103,40 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger)
             }
         }
 
-        var payload = JsonSerializer.SerializeToUtf8Bytes(response, JsonOptions);
-        await pipe.WriteAsync(payload, cancellationToken);
-        await pipe.WriteAsync(new byte[] { (byte)'\n' }, cancellationToken);
-        await pipe.FlushAsync(cancellationToken);
+        await pipe.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(response, JsonOptions), token);
+        await pipe.WriteAsync(new byte[] { (byte)'\n' }, token);
+        await pipe.FlushAsync(token);
+    }
+
+    private static class NativeMethods
+    {
+        internal const uint PipeAccessDuplex = 0x00000003;
+        internal const uint FileFlagOverlapped = 0x40000000;
+        internal const uint PipeTypeByte = 0x00000000;
+        internal const uint PipeReadModeByte = 0x00000000;
+        internal const uint PipeWait = 0x00000000;
+
+        [StructLayout(LayoutKind.Sequential)]
+        internal struct SecurityAttributes
+        {
+            public int Length;
+            public IntPtr SecurityDescriptor;
+            [MarshalAs(UnmanagedType.Bool)] public bool InheritHandle;
+        }
+
+        [DllImport("advapi32.dll", EntryPoint = "ConvertStringSecurityDescriptorToSecurityDescriptorW",
+            CharSet = CharSet.Unicode, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        internal static extern bool ConvertStringSecurityDescriptorToSecurityDescriptor(
+            string stringSecurityDescriptor, uint revision, out IntPtr securityDescriptor, out uint size);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        internal static extern SafePipeHandle CreateNamedPipe(
+            string name, uint openMode, uint pipeMode, uint maxInstances,
+            uint outBufferSize, uint inBufferSize, uint defaultTimeout,
+            ref SecurityAttributes securityAttributes);
+
+        [DllImport("kernel32.dll")]
+        internal static extern IntPtr LocalFree(IntPtr memory);
     }
 }
