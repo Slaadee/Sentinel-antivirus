@@ -11,6 +11,7 @@ C# / .NET 10 LTS, WPF, .NET Worker Service, shared module contracts, ASP.NET Cor
 - src/: V3 .NET solution (being built incrementally)
 - engine/: legacy Rust read-only SHA-256 proof-of-concept; not the V3 scanning engine
 - docs/: requirements, architecture, security, dependency records, and future module roadmaps
+- [VPN provider shortlist and outreach pack](docs/VPN_PROVIDER_SHORTLIST.md)
 - tests/: safe test strategy
 
 ## Safety
