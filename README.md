@@ -36,7 +36,7 @@ Install a current stable Rust toolchain and Cargo on a Windows development PC. F
 
 ```powershell
 cd engine
-cargo fmt --check
+cargo fmt
 cargo test
 cargo run -- --help
 cargo run -- --path . --format text
