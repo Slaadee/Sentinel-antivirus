@@ -1,7 +1,14 @@
 using Serilog;
+using Sentinel.Core.Persistence;
 using Sentinel.Service.IPC;
 using Sentinel.Service.Monitoring;
 using Sentinel.Service.Scanning;
+
+var dataDirectory = Path.Combine(
+    Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+    "Sentinel", "Data");
+Directory.CreateDirectory(dataDirectory);
+var database = new SentinelDatabase(Path.Combine(dataDirectory, "incidents.db"));
 
 var logDirectory = Path.Combine(
     Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
@@ -21,6 +28,7 @@ try
     var builder = Host.CreateApplicationBuilder(args);
     builder.Services.AddWindowsService(options => options.ServiceName = "Sentinel Core");
     builder.Services.AddSerilog();
+    builder.Services.AddSingleton(database);
     builder.Services.AddSingleton<SentinelPipeServer>();
     builder.Services.AddSingleton<WindowsMetricsMonitor>();
     builder.Services.AddSingleton<ClamAvScanner>();
@@ -38,17 +46,19 @@ finally
 }
 
 /// <summary>
-/// Hosts the restricted local IPC endpoint. This milestone exposes read-only status only;
-/// hardware monitoring, scanning and remediation are not implemented yet.
+/// Initializes local persistence before exposing the restricted status-only IPC endpoint.
 /// </summary>
 internal sealed class SentinelWorker(
     ILogger<SentinelWorker> logger,
-    SentinelPipeServer pipeServer) : BackgroundService
+    SentinelPipeServer pipeServer,
+    SentinelDatabase database) : BackgroundService
 {
-    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        await database.InitializeAsync(stoppingToken);
+        logger.LogInformation("Sentinel local database initialized");
         logger.LogInformation("Sentinel Core started at {StartedAtUtc}", DateTimeOffset.UtcNow);
-        return pipeServer.RunAsync(stoppingToken);
+        await pipeServer.RunAsync(stoppingToken);
     }
 
     public override Task StopAsync(CancellationToken cancellationToken)
