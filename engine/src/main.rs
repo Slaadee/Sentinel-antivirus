@@ -288,7 +288,6 @@ mod tests {
         assert!(load_signatures(Some(&path)).is_err());
     }
 
-
     #[test]
     fn directory_scan_is_read_only_and_counts_files() {
         let dir = tempfile::tempdir().unwrap();
@@ -304,10 +303,9 @@ mod tests {
         let results = scan_path(dir.path(), &HashSet::new());
 
         assert_eq!(results.len(), 2);
-        assert!(results.iter().all(|r| matches!(
-            r.verdict,
-            Verdict::NoLocalSignatureMatch
-        )));
+        assert!(results
+            .iter()
+            .all(|r| matches!(r.verdict, Verdict::NoLocalSignatureMatch)));
         assert_eq!(std::fs::read(&first).unwrap(), before_first);
         assert_eq!(std::fs::read(&second).unwrap(), before_second);
     }
@@ -336,10 +334,7 @@ mod tests {
 
         let results = scan_path(&path, &HashSet::new());
         assert_eq!(results.len(), 1);
-        assert!(matches!(
-            results[0].verdict,
-            Verdict::NoLocalSignatureMatch
-        ));
+        assert!(matches!(results[0].verdict, Verdict::NoLocalSignatureMatch));
         assert!(results[0].sha256.is_some());
     }
 
