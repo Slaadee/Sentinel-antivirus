@@ -12,16 +12,21 @@ The response is a small JSON status object. Unknown versions and operations are 
   full control and authenticated users receive read/write access. This endpoint exposes
   only a read-only status operation; it does not accept paths, shell commands, process
   identifiers, remediation requests, or arbitrary method names.
+- Remote pipe clients are rejected by the Windows pipe mode.
+- Before parsing a request, the service checks the connecting process ID and rejects
+  session 0 clients. It impersonates the pipe client and requires an authenticated
+  identity that is not LocalSystem.
 - Messages are capped at 4 KiB and parsed as JSON. No user-supplied value is executed.
-- The endpoint is not an authorization mechanism for privileged actions. Future
-  privileged operations require a separate threat model, per-user identity validation,
-  explicit allow-listed contracts, and audit logging.
-- This milestone does not yet include remote-client rejection, per-user session binding,
-  request correlation, or per-session user binding. The WPF client now uses the status protocol. These remain
-  hardening tasks before any privileged operation is introduced.
+- This is a limited interactive-session gate, not a complete authorization system:
+  it does not yet bind access to one configured Windows user SID or validate a signed
+  client binary. Status remains the only exposed operation.
+- Do not add scan, quarantine, restore, firewall, or other privileged operations to this
+  protocol until per-user authorization, explicit allow-listed contracts, resource limits,
+  cancellation semantics, and audit logging have been designed and tested.
 - The service does not disable Microsoft Defender, inject into games, or modify files.
 
 ## Manual protocol smoke test (developer machine)
 
-Use a named-pipe client to connect to `Sentinel.Core.v1`, send the single status request
-as UTF-8 followed by a newline, then read one newline-terminated JSON response.
+Use a named-pipe client from an authenticated interactive Windows session to connect to
+`Sentinel.Core.v1`, send the single status request as UTF-8 followed by a newline, then
+read one newline-terminated JSON response. A service running in session 0 should be rejected.
