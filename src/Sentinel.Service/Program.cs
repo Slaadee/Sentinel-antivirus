@@ -1,6 +1,7 @@
 using Serilog;
 using Sentinel.Service.IPC;
 using Sentinel.Service.Monitoring;
+using Sentinel.Service.Scanning;
 
 var logDirectory = Path.Combine(
     Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
@@ -22,6 +23,7 @@ try
     builder.Services.AddSerilog();
     builder.Services.AddSingleton<SentinelPipeServer>();
     builder.Services.AddSingleton<WindowsMetricsMonitor>();
+    builder.Services.AddSingleton<ClamAvScanner>();
     builder.Services.AddHostedService(sp => sp.GetRequiredService<WindowsMetricsMonitor>());
     builder.Services.AddHostedService<SentinelWorker>();
     await builder.Build().RunAsync();
