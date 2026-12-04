@@ -27,7 +27,7 @@ Do not commit machine-specific paths or private configuration.
 
 - Scans a selected file or folder using a separate process.
 - Uses argument-list APIs (not a shell command string).
-- Enforces a five-minute process timeout and supports cancellation.
+- Enforces a five-minute process timeout and supports cancellation. On timeout or cancellation, it terminates the scanner process tree and observes the redirected-output tasks before returning or propagating cancellation.
 - Distinguishes detection, no detection by the configured engine, unavailable engine,
   timeout, and scan errors.
 - Does not delete, move, or quarantine anything.
