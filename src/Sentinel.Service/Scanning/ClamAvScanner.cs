@@ -25,6 +25,7 @@ public sealed record ScanOutcome(
 public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvScanner> logger)
 {
     private static readonly TimeSpan ScanTimeout = TimeSpan.FromMinutes(5);
+    private const int MaxCapturedOutputCharacters = 256 * 1024;
 
     public Task<ScanOutcome> ScanFileAsync(
         string targetPath,
@@ -80,8 +81,12 @@ public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvSc
             using var linked = CancellationTokenSource.CreateLinkedTokenSource(
                 cancellationToken, timeout.Token);
 
-            var stdoutTask = process.StandardOutput.ReadToEndAsync(linked.Token);
-            var stderrTask = process.StandardError.ReadToEndAsync(linked.Token);
+            // Drain both redirected streams concurrently to avoid process deadlocks,
+            // but cap retained output so a large directory scan cannot exhaust memory.
+            var stdoutTask = ReadBoundedAsync(
+                process.StandardOutput, MaxCapturedOutputCharacters, linked.Token);
+            var stderrTask = ReadBoundedAsync(
+                process.StandardError, MaxCapturedOutputCharacters, linked.Token);
 
             try
             {
@@ -103,7 +108,11 @@ public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvSc
             var stdout = await stdoutTask;
             var stderr = await stderrTask;
             var output = string.Join(Environment.NewLine,
-                new[] { stdout.Trim(), stderr.Trim() }.Where(value => value.Length > 0));
+                new[] { stdout.Text.Trim(), stderr.Text.Trim() }.Where(value => value.Length > 0));
+            if (stdout.Truncated || stderr.Truncated)
+            {
+                output += Environment.NewLine + "[Sentinel: sortie tronquée après la limite de sécurité]";
+            }
 
             return process.ExitCode switch
             {
@@ -136,6 +145,29 @@ public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvSc
                 ScanDisposition.ScanError, fullTargetPath, "ClamAV",
                 Error: exception.Message);
         }
+    }
+
+    private static async Task<(string Text, bool Truncated)> ReadBoundedAsync(
+        StreamReader reader, int maxCharacters, CancellationToken cancellationToken)
+    {
+        var captured = new System.Text.StringBuilder(Math.Min(maxCharacters, 8192));
+        var buffer = new char[8192];
+        var truncated = false;
+
+        while (true)
+        {
+            var count = await reader.ReadAsync(buffer.AsMemory(), cancellationToken);
+            if (count == 0)
+                break;
+
+            var remaining = maxCharacters - captured.Length;
+            if (remaining > 0)
+                captured.Append(buffer, 0, Math.Min(count, remaining));
+            if (count > remaining)
+                truncated = true;
+        }
+
+        return (captured.ToString(), truncated);
     }
 
     private static void TryKill(Process process)
