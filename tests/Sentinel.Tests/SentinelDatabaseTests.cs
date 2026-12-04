@@ -1,5 +1,6 @@
 using Microsoft.Data.Sqlite;
 using Sentinel.Core.Persistence;
+using Xunit;
 
 namespace Sentinel.Tests;
 
