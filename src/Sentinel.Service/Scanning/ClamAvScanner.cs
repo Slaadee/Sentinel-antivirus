@@ -95,6 +95,7 @@ public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvSc
             catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
             {
                 TryKill(process);
+                await ObserveOutputTasksAsync(stdoutTask, stderrTask);
                 return new ScanOutcome(
                     ScanDisposition.TimedOut, fullTargetPath, "ClamAV",
                     Error: $"ClamAV exceeded the {ScanTimeout.TotalMinutes:0}-minute scan limit.");
@@ -102,6 +103,7 @@ public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvSc
             catch (OperationCanceledException)
             {
                 TryKill(process);
+                await ObserveOutputTasksAsync(stdoutTask, stderrTask);
                 throw;
             }
 
@@ -168,6 +170,24 @@ public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvSc
         }
 
         return (captured.ToString(), truncated);
+    }
+
+    private static async Task ObserveOutputTasksAsync(
+        Task<(string Text, bool Truncated)> stdoutTask,
+        Task<(string Text, bool Truncated)> stderrTask)
+    {
+        try
+        {
+            await Task.WhenAll(stdoutTask, stderrTask);
+        }
+        catch (OperationCanceledException)
+        {
+            // Expected when the scan timeout or caller cancellation stops stream draining.
+        }
+        catch (IOException)
+        {
+            // The killed scanner may close redirected streams while they are being drained.
+        }
     }
 
     private static void TryKill(Process process)
