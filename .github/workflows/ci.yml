@@ -24,6 +24,8 @@ jobs:
         run: dotnet restore Sentinel.sln
       - name: Build
         run: dotnet build Sentinel.sln --configuration Release --no-restore
+      - name: Run .NET tests
+        run: dotnet test tests/Sentinel.Tests/Sentinel.Tests.csproj --configuration Release --no-build
 
   test-rust-engine:
     name: Test Rust scanner engine
