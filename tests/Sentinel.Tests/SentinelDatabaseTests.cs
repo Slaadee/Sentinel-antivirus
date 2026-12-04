@@ -40,6 +40,7 @@ public sealed class SentinelDatabaseTests
         }
         finally
         {
+            SqliteConnection.ClearAllPools();
             if (File.Exists(path))
                 File.Delete(path);
         }
@@ -66,6 +67,7 @@ public sealed class SentinelDatabaseTests
         }
         finally
         {
+            SqliteConnection.ClearAllPools();
             if (File.Exists(path))
                 File.Delete(path);
         }
