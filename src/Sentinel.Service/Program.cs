@@ -1,5 +1,6 @@
 using Serilog;
 using Sentinel.Core.Persistence;
+using Sentinel.Core.Scanning;
 using Sentinel.Service.IPC;
 using Sentinel.Service.Monitoring;
 using Sentinel.Service.Scanning;
@@ -29,6 +30,7 @@ try
     builder.Services.AddWindowsService(options => options.ServiceName = "Sentinel Core");
     builder.Services.AddSerilog();
     builder.Services.AddSingleton(database);
+    builder.Services.AddSingleton(new FileFingerprintService(Path.Combine(dataDirectory, "incidents.db")));
     builder.Services.AddSingleton<SentinelPipeServer>();
     builder.Services.AddSingleton<WindowsMetricsMonitor>();
     builder.Services.AddSingleton<ClamAvScanner>();
@@ -51,11 +53,13 @@ finally
 internal sealed class SentinelWorker(
     ILogger<SentinelWorker> logger,
     SentinelPipeServer pipeServer,
-    SentinelDatabase database) : BackgroundService
+    SentinelDatabase database,
+    FileFingerprintService fingerprints) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         await database.InitializeAsync(stoppingToken);
+        await fingerprints.InitializeAsync(stoppingToken);
         logger.LogInformation("Sentinel local database initialized");
         logger.LogInformation("Sentinel Core started at {StartedAtUtc}", DateTimeOffset.UtcNow);
         await pipeServer.RunAsync(stoppingToken);
