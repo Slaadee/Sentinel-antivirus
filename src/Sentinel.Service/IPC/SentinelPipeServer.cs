@@ -16,6 +16,7 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger, Win
 {
     internal const string PipeName = "Sentinel.Core.v1";
     private const int MaxMessageBytes = 4096;
+    private static readonly TimeSpan ClientRequestTimeout = TimeSpan.FromSeconds(5);
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
     public async Task RunAsync(CancellationToken stoppingToken)
@@ -26,9 +27,15 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger, Win
             {
                 await using var pipe = CreateServer();
                 await pipe.WaitForConnectionAsync(stoppingToken);
-                await HandleClientAsync(pipe, stoppingToken);
+                using var clientTimeout = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
+                clientTimeout.CancelAfter(ClientRequestTimeout);
+                await HandleClientAsync(pipe, clientTimeout.Token);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { break; }
+            catch (OperationCanceledException)
+            {
+                logger.LogDebug("Sentinel IPC client exceeded the request time limit");
+            }
             catch (Exception exception)
             {
                 logger.LogWarning(exception, "Sentinel IPC client session failed");
