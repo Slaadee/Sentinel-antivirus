@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Security.Principal;
 using System.IO.Pipes;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
@@ -88,7 +90,12 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger, Win
         }
 
         PipeResponse response;
-        if (length == 0 || length >= MaxMessageBytes)
+        if (!IsInteractiveAuthenticatedClient(pipe))
+        {
+            logger.LogWarning("Rejected Sentinel IPC client outside an authenticated interactive session");
+            response = new PipeResponse(1, false, "rejected", Error: "Interactive local user session required");
+        }
+        else if (length == 0 || length >= MaxMessageBytes)
             response = new PipeResponse(1, false, "rejected", Error: "Invalid or oversized request");
         else
         {
@@ -108,6 +115,38 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger, Win
         await pipe.WriteAsync(JsonSerializer.SerializeToUtf8Bytes(response, JsonOptions), token);
         await pipe.WriteAsync(new byte[] { (byte)'\n' }, token);
         await pipe.FlushAsync(token);
+    }
+
+    private static bool IsInteractiveAuthenticatedClient(NamedPipeServerStream pipe)
+    {
+        try
+        {
+            uint clientProcessId;
+            if (!NativeMethods.GetNamedPipeClientProcessId(pipe.SafePipeHandle, out clientProcessId) ||
+                clientProcessId == 0)
+                return false;
+
+            using var clientProcess = Process.GetProcessById((int)clientProcessId);
+            if (clientProcess.SessionId == 0)
+                return false;
+
+            var authenticatedUser = false;
+            pipe.RunAsClient(() =>
+            {
+                using var identity = WindowsIdentity.GetCurrent();
+                authenticatedUser = identity.IsAuthenticated &&
+                    identity.User is not null &&
+                    !identity.User.IsWellKnown(WellKnownSidType.LocalSystemSid);
+            });
+
+            return authenticatedUser;
+        }
+        catch (Exception exception) when (
+            exception is ArgumentException or InvalidOperationException or
+            System.ComponentModel.Win32Exception or ObjectDisposedException)
+        {
+            return false;
+        }
     }
 
     private static class NativeMethods
@@ -138,6 +177,11 @@ internal sealed class SentinelPipeServer(ILogger<SentinelPipeServer> logger, Win
             string name, uint openMode, uint pipeMode, uint maxInstances,
             uint outBufferSize, uint inBufferSize, uint defaultTimeout,
             ref SecurityAttributes securityAttributes);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        internal static extern bool GetNamedPipeClientProcessId(
+            SafePipeHandle pipe, out uint clientProcessId);
 
         [DllImport("kernel32.dll")]
         internal static extern IntPtr LocalFree(IntPtr memory);
