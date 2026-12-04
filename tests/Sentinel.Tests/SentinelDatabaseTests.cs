@@ -15,24 +15,28 @@ public sealed class SentinelDatabaseTests
             var database = new SentinelDatabase(path);
             await database.InitializeAsync();
 
-            await using var connection = new SqliteConnection(
-                new SqliteConnectionStringBuilder { DataSource = path }.ToString());
-            await connection.OpenAsync();
-            await using var command = connection.CreateCommand();
-            command.CommandText = "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;";
-            var names = new List<string>();
-            await using var reader = await command.ExecuteReaderAsync();
-            while (await reader.ReadAsync())
-                names.Add(reader.GetString(0));
+            await using (var connection = new SqliteConnection(
+                new SqliteConnectionStringBuilder { DataSource = path }.ToString()))
+            {
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;";
+                var names = new List<string>();
+                await using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                        names.Add(reader.GetString(0));
+                }
 
-            Assert.Contains("events", names);
-            Assert.Contains("detections", names);
-            Assert.Contains("incidents", names);
-            Assert.Contains("evidences", names);
-            Assert.Contains("actions", names);
-            Assert.Contains("quarantine_items", names);
-            Assert.Contains("trust_list", names);
-            Assert.Contains("rule_packs", names);
+                Assert.Contains("events", names);
+                Assert.Contains("detections", names);
+                Assert.Contains("incidents", names);
+                Assert.Contains("evidences", names);
+                Assert.Contains("actions", names);
+                Assert.Contains("quarantine_items", names);
+                Assert.Contains("trust_list", names);
+                Assert.Contains("rule_packs", names);
+            }
         }
         finally
         {
@@ -51,12 +55,14 @@ public sealed class SentinelDatabaseTests
             await database.InitializeAsync();
             await database.InitializeAsync();
 
-            await using var connection = new SqliteConnection(
-                new SqliteConnectionStringBuilder { DataSource = path }.ToString());
-            await connection.OpenAsync();
-            await using var command = connection.CreateCommand();
-            command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='incidents';";
-            Assert.Equal(1L, (long)(await command.ExecuteScalarAsync())!);
+            await using (var connection = new SqliteConnection(
+                new SqliteConnectionStringBuilder { DataSource = path }.ToString()))
+            {
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='incidents';";
+                Assert.Equal(1L, (long)(await command.ExecuteScalarAsync())!);
+            }
         }
         finally
         {
