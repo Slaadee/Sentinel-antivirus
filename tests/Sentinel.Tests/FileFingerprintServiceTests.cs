@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using Microsoft.Data.Sqlite;
 using Sentinel.Core.Scanning;
 using Xunit;
 
