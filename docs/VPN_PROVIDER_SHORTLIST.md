@@ -1,6 +1,6 @@
 # Sentinel VPN — provider shortlist and due-diligence tracker
 
-Research date: 2026-12-03  
+Research date: 2026-12-04  
 Status: desk research only. No provider has been contacted, approved, contracted, or technically integrated.
 
 ## Executive recommendation
@@ -9,7 +9,7 @@ Start partner discussions with **WLVPN/VIPRE**, **PureVPN/PureWL**, and **Shield
 
 Do not choose a provider based only on marketing pages. Sentinel must obtain written answers, a test account, technical documentation, privacy evidence, and contract review before selecting one.
 
-## Candidate comparison
+## Public pricing update (checked 2026-12-04)\n\n| Provider | Published wholesale price | Commercial notes |\n|---|---:|---|\n| **ResellVPN** | $1.75 monthly; $4.99 quarterly ($1.66/mo); $9.49 six-month ($1.58/mo); $17.99 annual ($1.50/mo) | No setup or platform fee; prepaid wallet; volume discounts advertised. One account supports up to 10 simultaneous devices. Ready-made branded Windows/Mac/Android apps; iPhone app is stated as coming soon, so do not assume iOS availability. 32 servers in 19 countries advertised.\n| **Vox VPN** | $1.49 per active user/month for 1–999; $0.89 for 1,000–24,999; lower tiers at higher volumes | No long-term contract; prepaid credit. Demo credit advertised at $14.90 for 10 users for one month. The pricing applies to all active users in the volume tier, not progressive bands. API returns WireGuard/AmneziaWG configurations; Sentinel would need to build the client experience.\n| **ShieldApps** | Quote only | Per-license tiers; vendor says no monthly minimum or revenue share. Exact written offer required.\n| **WLVPN** | Quote only | Reseller account/API and Windows SDK documented; price and minimum commitment not public.\n| **PureVPN / PureWL** | Quote only | White-label and SDK/API models; price and minimum commitment not public.\n\n**Illustrative provider cost only (USD, before tax, payment fees, support and FX):**\n\n| Active users | ResellVPN monthly | Vox VPN (1–999 tier) |\n|---:|---:|---:|\n| 25 | $43.75 | $37.25 |\n| 50 | $87.50 | $74.50 |\n| 100 | $175.00 | $149.00 |\n| 250 | $437.50 | $372.50 |\n| 500 | $875.00 | $745.00 |\n\nAt 1,000 Vox active users, the advertised tier becomes $890/month in total ($0.89 × 1,000), subject to its billing definition and prepaid terms. These figures are provider wholesale estimates, not total operating costs or guaranteed quotes.\n\n## Candidate comparison
 
 | Candidate | Publicly described offer | Useful fit for Sentinel | Important unknowns / risks |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Do not choose a provider based only on marketing pages. Sentinel must obtain wri
 - WLVPN describes OEM partnerships, SDK/API access, WireGuard, kill switch, reseller dashboard, and a global network. Source: https://wlvpn.com/
 - PureVPN describes reseller, private-label and API partner paths, branded apps, SDKs and partner support. Source: https://www.purevpn.com/vpn-reseller/
 - ShieldApps describes white-label branded apps, licensing API and per-device licensing; its claims require independent verification. Source: https://shieldapps.com/vpn-white-label/
-- ResellVPN publishes a $1.75 monthly wholesale account price and describes WireGuard/OpenVPN API provisioning. Source: https://www.resellvpn.com/vpn-api
+- ResellVPN publishes $1.75 monthly, $4.99 quarterly, $9.49 six-month and $17.99 annual wholesale prices, plus prepaid-wallet and volume-discount terms. Source: https://resellvpn.com/vpn-api\n- Vox VPN's partner API publishes $1.49 per active user/month for 1–999 accounts, then lower volume tiers, with prepaid credit and a $14.90 demo credit. Source: https://vox-vpn.com/partner-api
 - Vox describes API-issued WireGuard/AmneziaWG configurations and a pilot model. Source: https://vox-vpn.com/white-label-vpn
 
 Provider statements above are vendor claims, not independent validation or an endorsement.
