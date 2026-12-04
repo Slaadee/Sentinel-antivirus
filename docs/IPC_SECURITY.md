@@ -16,7 +16,7 @@ The response is a small JSON status object. Unknown versions and operations are 
 - Before parsing a request, the service checks the connecting process ID and rejects
   session 0 clients. It impersonates the pipe client and requires an authenticated
   identity that is not LocalSystem.
-- Messages are capped at 4 KiB and parsed as JSON. No user-supplied value is executed.
+- Messages are capped at 4 KiB, and each client request has a five-second deadline to prevent a connected client from holding the single pipe instance indefinitely. Requests are parsed as JSON; no user-supplied value is executed.
 - This is a limited interactive-session gate, not a complete authorization system:
   it does not yet bind access to one configured Windows user SID or validate a signed
   client binary. Status remains the only exposed operation.
