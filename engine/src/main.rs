@@ -288,6 +288,61 @@ mod tests {
         assert!(load_signatures(Some(&path)).is_err());
     }
 
+
+    #[test]
+    fn directory_scan_is_read_only_and_counts_files() {
+        let dir = tempfile::tempdir().unwrap();
+        let nested = dir.path().join("nested");
+        std::fs::create_dir(&nested).unwrap();
+        let first = dir.path().join("one.txt");
+        let second = nested.join("two.txt");
+        std::fs::write(&first, b"first sample").unwrap();
+        std::fs::write(&second, b"second sample").unwrap();
+
+        let before_first = std::fs::read(&first).unwrap();
+        let before_second = std::fs::read(&second).unwrap();
+        let results = scan_path(dir.path(), &HashSet::new());
+
+        assert_eq!(results.len(), 2);
+        assert!(results.iter().all(|r| matches!(
+            r.verdict,
+            Verdict::NoLocalSignatureMatch
+        )));
+        assert_eq!(std::fs::read(&first).unwrap(), before_first);
+        assert_eq!(std::fs::read(&second).unwrap(), before_second);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn directory_scan_does_not_follow_symbolic_links() {
+        use std::os::unix::fs::symlink;
+
+        let dir = tempfile::tempdir().unwrap();
+        let outside = tempfile::tempdir().unwrap();
+        let target = outside.path().join("target.txt");
+        std::fs::write(&target, b"outside file").unwrap();
+        let link = dir.path().join("linked.txt");
+        symlink(&target, &link).unwrap();
+
+        let results = scan_path(dir.path(), &HashSet::new());
+        assert!(results.is_empty());
+    }
+
+    #[test]
+    fn empty_signature_set_never_reports_a_detection() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("sample.bin");
+        std::fs::write(&path, b"any bytes").unwrap();
+
+        let results = scan_path(&path, &HashSet::new());
+        assert_eq!(results.len(), 1);
+        assert!(matches!(
+            results[0].verdict,
+            Verdict::NoLocalSignatureMatch
+        ));
+        assert!(results[0].sha256.is_some());
+    }
+
     #[test]
     fn unmatched_file_is_not_called_safe() {
         let dir = tempfile::tempdir().unwrap();
