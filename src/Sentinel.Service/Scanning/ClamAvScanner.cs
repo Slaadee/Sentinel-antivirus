@@ -26,16 +26,21 @@ public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvSc
 {
     private static readonly TimeSpan ScanTimeout = TimeSpan.FromMinutes(5);
 
-    public async Task<ScanOutcome> ScanFileAsync(
+    public Task<ScanOutcome> ScanFileAsync(
+        string targetPath,
+        CancellationToken cancellationToken = default) =>
+        ScanPathAsync(targetPath, cancellationToken);
+
+    public async Task<ScanOutcome> ScanPathAsync(
         string targetPath,
         CancellationToken cancellationToken = default)
     {
         var fullTargetPath = Path.GetFullPath(targetPath);
-        if (!File.Exists(fullTargetPath))
+        if (!File.Exists(fullTargetPath) && !Directory.Exists(fullTargetPath))
         {
             return new ScanOutcome(
                 ScanDisposition.ScanError, fullTargetPath, "ClamAV",
-                Error: "Target is not an existing regular file.");
+                Error: "Target is not an existing file or directory.");
         }
 
         var executable = configuration["Sentinel:Scanner:ClamScanPath"];
