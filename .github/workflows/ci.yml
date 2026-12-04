@@ -24,3 +24,19 @@ jobs:
         run: dotnet restore Sentinel.sln
       - name: Build
         run: dotnet build Sentinel.sln --configuration Release --no-restore
+
+  test-rust-engine:
+    name: Test Rust scanner engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Check formatting
+        working-directory: engine
+        run: cargo fmt --all -- --check
+      - name: Run scanner tests
+        working-directory: engine
+        run: cargo test --locked
