@@ -42,3 +42,17 @@ jobs:
       - name: Run scanner tests
         working-directory: engine
         run: cargo test
+
+  test-clamav-eicar:
+    name: Test ClamAV with harmless EICAR fixture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ClamAV
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clamav clamav-freshclam
+      - name: Update antivirus signatures
+        run: sudo freshclam --stdout
+      - name: Verify Sentinel ClamAV command-line contract
+        run: bash scripts/test-clamav-eicar.sh
