@@ -31,6 +31,7 @@ try
     builder.Services.AddWindowsService(options => options.ServiceName = "Sentinel Core");
     builder.Services.AddSerilog();
     builder.Services.AddSingleton(database);
+    builder.Services.AddSingleton(new QuarantineRepository(Path.Combine(dataDirectory, "incidents.db")));
     builder.Services.AddSingleton(new FileFingerprintService(Path.Combine(dataDirectory, "incidents.db")));
     builder.Services.AddSingleton<SentinelPipeServer>();
     builder.Services.AddSingleton<WindowsMetricsMonitor>();
