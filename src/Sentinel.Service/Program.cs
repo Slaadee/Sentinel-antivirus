@@ -3,7 +3,6 @@ using Sentinel.Core.Persistence;
 using Sentinel.Core.Scanning;
 using Sentinel.Service.IPC;
 using Sentinel.Service.Monitoring;
-using Sentinel.Service.Scanning;
 
 var dataDirectory = Path.Combine(
     Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
@@ -33,7 +32,9 @@ try
     builder.Services.AddSingleton(new FileFingerprintService(Path.Combine(dataDirectory, "incidents.db")));
     builder.Services.AddSingleton<SentinelPipeServer>();
     builder.Services.AddSingleton<WindowsMetricsMonitor>();
-    builder.Services.AddSingleton<ClamAvScanner>();
+    builder.Services.AddSingleton(sp => new ClamAvScanner(
+        builder.Configuration["Sentinel:Scanner:ClamScanPath"],
+        sp.GetRequiredService<ILogger<ClamAvScanner>>()));
     builder.Services.AddSingleton<IFileScanEngine>(sp => sp.GetRequiredService<ClamAvScanner>());
     builder.Services.AddSingleton<FileTypeIdentifier>();
     builder.Services.AddSingleton<FileScanPipeline>();
