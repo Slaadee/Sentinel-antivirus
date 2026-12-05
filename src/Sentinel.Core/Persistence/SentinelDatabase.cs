@@ -85,6 +85,7 @@ public sealed class SentinelDatabase(string databasePath)
                 created_at_utc TEXT NOT NULL,
                 expires_at_utc TEXT,
                 integrity_tag TEXT NOT NULL,
+                length_bytes INTEGER NOT NULL DEFAULT -1,
                 FOREIGN KEY (incident_id) REFERENCES incidents(incident_id)
             );
 
@@ -109,6 +110,27 @@ public sealed class SentinelDatabase(string databasePath)
             CREATE INDEX IF NOT EXISTS ix_actions_incident_id ON actions(incident_id);
             """;
         await command.ExecuteNonQueryAsync(cancellationToken);
+
+        // Additive migration for databases created by earlier Sentinel builds.
+        await using (var columns = connection.CreateCommand())
+        {
+            columns.Transaction = (SqliteTransaction)transaction;
+            columns.CommandText = "PRAGMA table_info(quarantine_items);";
+            await using var reader = await columns.ExecuteReaderAsync(cancellationToken);
+            var hasLength = false;
+            while (await reader.ReadAsync(cancellationToken))
+                if (string.Equals(reader.GetString(1), "length_bytes", StringComparison.OrdinalIgnoreCase))
+                    hasLength = true;
+            await reader.CloseAsync();
+            if (!hasLength)
+            {
+                await using var migration = connection.CreateCommand();
+                migration.Transaction = (SqliteTransaction)transaction;
+                migration.CommandText = "ALTER TABLE quarantine_items ADD COLUMN length_bytes INTEGER NOT NULL DEFAULT -1;";
+                await migration.ExecuteNonQueryAsync(cancellationToken);
+            }
+        }
+
         await transaction.CommitAsync(cancellationToken);
     }
 
