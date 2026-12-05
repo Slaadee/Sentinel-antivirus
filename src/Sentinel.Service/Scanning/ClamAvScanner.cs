@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Sentinel.Core.Scanning;
 
 namespace Sentinel.Service.Scanning;
 
@@ -22,10 +23,30 @@ public sealed record ScanOutcome(
 /// Runs an explicitly configured ClamAV clamscan executable as a separate process.
 /// This adapter never deletes, moves, or quarantines files.
 /// </summary>
-public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvScanner> logger)
+public sealed class ClamAvScanner(IConfiguration configuration, ILogger<ClamAvScanner> logger) : IFileScanEngine
 {
     private static readonly TimeSpan ScanTimeout = TimeSpan.FromMinutes(5);
     private const int MaxCapturedOutputCharacters = 256 * 1024;
+
+    public async Task<EngineScanResult> ScanAsync(
+        string filePath,
+        CancellationToken cancellationToken)
+    {
+        var outcome = await ScanFileAsync(filePath, cancellationToken);
+        var status = outcome.Disposition switch
+        {
+            ScanDisposition.CleanByConfiguredEngine => EngineScanStatus.Clean,
+            ScanDisposition.Detection => EngineScanStatus.Detection,
+            ScanDisposition.EngineUnavailable => EngineScanStatus.Unavailable,
+            ScanDisposition.TimedOut => EngineScanStatus.TimedOut,
+            _ => EngineScanStatus.Error
+        };
+
+        return new EngineScanResult(
+            status,
+            outcome.Engine,
+            outcome.EngineOutput ?? outcome.Error);
+    }
 
     public Task<ScanOutcome> ScanFileAsync(
         string targetPath,
