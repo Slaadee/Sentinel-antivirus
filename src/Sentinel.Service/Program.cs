@@ -1,8 +1,10 @@
 using Serilog;
 using Sentinel.Core.Persistence;
+using Sentinel.Core.Quarantine;
 using Sentinel.Core.Scanning;
 using Sentinel.Service.IPC;
 using Sentinel.Service.Monitoring;
+using Sentinel.Service.Scanning;
 
 var dataDirectory = Path.Combine(
     Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
@@ -37,6 +39,9 @@ try
         sp.GetRequiredService<ILogger<ClamAvScanner>>()));
     builder.Services.AddSingleton<IFileScanEngine>(sp => sp.GetRequiredService<ClamAvScanner>());
     builder.Services.AddSingleton<FileTypeIdentifier>();
+    builder.Services.AddSingleton<IQuarantineKeyProtector, DpapiKeyProtector>();
+    builder.Services.AddSingleton<QuarantineVault>(sp => new QuarantineVault(
+        sp.GetRequiredService<IQuarantineKeyProtector>()));
     builder.Services.AddSingleton<FileScanPipeline>();
     builder.Services.AddHostedService(sp => sp.GetRequiredService<WindowsMetricsMonitor>());
     builder.Services.AddHostedService<SentinelWorker>();
