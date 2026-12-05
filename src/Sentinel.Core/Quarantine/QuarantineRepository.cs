@@ -9,7 +9,8 @@ public sealed class QuarantineRepository(string databasePath)
     {
         DataSource = Path.GetFullPath(databasePath),
         Mode = SqliteOpenMode.ReadWriteCreate,
-        Cache = SqliteCacheMode.Private
+        Cache = SqliteCacheMode.Private,
+        Pooling = false
     }.ToString();
 
     public async Task SaveAsync(string incidentId, QuarantineItem item, CancellationToken cancellationToken = default)
