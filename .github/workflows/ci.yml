@@ -58,3 +58,11 @@ jobs:
           sudo freshclam --stdout
       - name: Verify Sentinel ClamAV command-line contract
         run: bash scripts/test-clamav-eicar.sh
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Test the actual C# adapter against ClamAV
+        env:
+          CLAMSCAN_PATH: /usr/bin/clamscan
+        run: dotnet test tests/Sentinel.Tests/Sentinel.Tests.csproj --configuration Release
