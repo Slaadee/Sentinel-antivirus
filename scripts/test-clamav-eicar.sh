@@ -7,7 +7,7 @@ trap 'rm -rf "$tmp_dir"' EXIT
 test_file="$tmp_dir/eicar.com"
 
 # EICAR is a harmless industry-standard antivirus test string, not live malware.
-printf '%b' 'X5O!P%@AP[4\\134PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*' > "$test_file"
+printf '%b' 'X5O!P%@AP[4\134PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*' > "$test_file"
 
 set +e
 output="$("$scanner" --infected --no-summary --stdout "$test_file" 2>&1)"
