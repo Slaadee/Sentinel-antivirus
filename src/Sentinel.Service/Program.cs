@@ -34,6 +34,9 @@ try
     builder.Services.AddSingleton<SentinelPipeServer>();
     builder.Services.AddSingleton<WindowsMetricsMonitor>();
     builder.Services.AddSingleton<ClamAvScanner>();
+    builder.Services.AddSingleton<IFileScanEngine>(sp => sp.GetRequiredService<ClamAvScanner>());
+    builder.Services.AddSingleton<FileTypeIdentifier>();
+    builder.Services.AddSingleton<FileScanPipeline>();
     builder.Services.AddHostedService(sp => sp.GetRequiredService<WindowsMetricsMonitor>());
     builder.Services.AddHostedService<SentinelWorker>();
     await builder.Build().RunAsync();
