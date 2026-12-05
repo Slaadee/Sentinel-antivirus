@@ -53,6 +53,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes clamav clamav-freshclam
       - name: Update antivirus signatures
-        run: sudo freshclam --stdout
+        run: |
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam --stdout
       - name: Verify Sentinel ClamAV command-line contract
         run: bash scripts/test-clamav-eicar.sh
