@@ -5,6 +5,7 @@
     <PackageReference Include="Serilog.Extensions.Hosting" />
     <PackageReference Include="Serilog.Sinks.File" />
     <PackageReference Include="Serilog.Sinks.Console" />
+    <PackageReference Include="Microsoft.Win32.ProtectedData" />
     <ProjectReference Include="..\Sentinel.Contracts\Sentinel.Contracts.csproj" />
     <ProjectReference Include="..\Sentinel.Core\Sentinel.Core.csproj" />
   </ItemGroup>
