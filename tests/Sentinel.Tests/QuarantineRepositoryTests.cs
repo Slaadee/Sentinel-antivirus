@@ -17,7 +17,7 @@ public sealed class QuarantineRepositoryTests
         {
             var database = new SentinelDatabase(dbPath);
             await database.InitializeAsync();
-            await using (var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = dbPath }.ToString()))
+            await using (var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = dbPath, Pooling = false }.ToString()))
             {
                 await connection.OpenAsync();
                 await using var command = connection.CreateCommand();
@@ -43,7 +43,7 @@ public sealed class QuarantineRepositoryTests
             Assert.Equal(item.Sha256, found.Sha256);
             Assert.Equal(item.Length, found.Length);
         }
-        finally { Directory.Delete(root, recursive: true); }
+        finally { SqliteConnection.ClearAllPools(); Directory.Delete(root, recursive: true); }
     }
 
     [Fact]
