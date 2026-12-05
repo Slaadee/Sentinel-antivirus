@@ -59,6 +59,6 @@ public sealed class QuarantineRepositoryTests
             var item = new QuarantineItem("q-2", "original", "vault", new string('B', 64), 1, DateTimeOffset.UtcNow);
             await Assert.ThrowsAsync<SqliteException>(() => repository.SaveAsync("missing-incident", item));
         }
-        finally { Directory.Delete(root, recursive: true); }
+        finally { SqliteConnection.ClearAllPools(); Directory.Delete(root, recursive: true); }
     }
 }
