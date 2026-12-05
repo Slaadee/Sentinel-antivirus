@@ -75,6 +75,7 @@ public sealed class QuarantineVault(IQuarantineKeyProtector keyProtector)
             var sha256 = Convert.ToHexString(hash.GetHashAndReset());
             await output.FlushAsync(cancellationToken);
             output.Flush(flushToDisk: true);
+            await output.DisposeAsync();
             File.Move(staging, destination);
             return new QuarantineItem(id, source, destination, sha256, total, DateTimeOffset.UtcNow);
         }
