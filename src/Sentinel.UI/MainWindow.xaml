@@ -58,11 +58,11 @@
             <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
             <Image Source="pack://application:,,,/Assets/SentinelLogo.png" Width="40" Height="44" Stretch="Uniform" VerticalAlignment="Center" AutomationProperties.Name="Logo Sentinel"/>
             <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-              <TextBlock Text="SENTINEL" FontSize="19" FontWeight="Black" CharacterSpacing="110"/>
-              <TextBlock Text="TACTICAL SECURITY" FontSize="9" Foreground="#C6FF00" FontWeight="Bold" CharacterSpacing="180" Margin="0,3,0,0"/>
+              <TextBlock Text="SENTINEL" FontSize="19" FontWeight="Black"/>
+              <TextBlock Text="TACTICAL SECURITY" FontSize="9" Foreground="#C6FF00" FontWeight="Bold" Margin="0,3,0,0"/>
             </StackPanel>
           </Grid>
-          <TextBlock Text="COMMAND CENTER" FontSize="9" Foreground="#687380" FontWeight="Bold" CharacterSpacing="160" Margin="10,0,0,9"/>
+          <TextBlock Text="COMMAND CENTER" FontSize="9" Foreground="#687380" FontWeight="Bold" Margin="10,0,0,9"/>
           <Button x:Name="DashboardNav" Style="{StaticResource NavButton}" Click="Dashboard_Click" Background="#1A2029" Foreground="#FFFFFF">
             <StackPanel Orientation="Horizontal"><TextBlock Text="▰" Width="27" Foreground="#C6FF00"/><TextBlock Text="OVERVIEW"/></StackPanel>
           </Button>
@@ -71,12 +71,12 @@
           <Button Style="{StaticResource NavButton}" Click="Quarantine_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="▣" Width="27"/><TextBlock Text="QUARANTINE"/></StackPanel></Button>
           <Button Style="{StaticResource NavButton}" Click="History_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="◷" Width="27"/><TextBlock Text="EVENT LOG"/></StackPanel></Button>
           <Button Style="{StaticResource NavButton}" Click="UserSpace_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="◎" Width="27"/><TextBlock Text="ESPACE UTILISATEUR"/></StackPanel></Button>
-          <TextBlock Text="SYSTEM" FontSize="9" Foreground="#687380" FontWeight="Bold" CharacterSpacing="160" Margin="10,28,0,9"/>
+          <TextBlock Text="SYSTEM" FontSize="9" Foreground="#687380" FontWeight="Bold" Margin="10,28,0,9"/>
           <Button Style="{StaticResource NavButton}" Click="Settings_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⚙" Width="27"/><TextBlock Text="SETTINGS"/></StackPanel></Button>
         </StackPanel>
         <Border DockPanel.Dock="Bottom" Background="#151A21" BorderBrush="#303843" BorderThickness="1" Padding="12" Margin="0,18,0,0">
           <StackPanel>
-            <StackPanel Orientation="Horizontal"><Ellipse Width="6" Height="6" Fill="#FF304F" Margin="0,0,8,0"/><TextBlock Text="PREVIEW BUILD" FontSize="9" Foreground="#FF647B" FontWeight="Bold" CharacterSpacing="100"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><Ellipse Width="6" Height="6" Fill="#FF304F" Margin="0,0,8,0"/><TextBlock Text="PREVIEW BUILD" FontSize="9" Foreground="#FF647B" FontWeight="Bold"/></StackPanel>
             <TextBlock Text="Sentinel // v0.1" FontSize="13" FontWeight="Bold" Margin="0,8,0,3"/>
             <TextBlock Text="Security modules are under active development." FontSize="10" Foreground="#7F8A98" TextWrapping="Wrap"/>
           </StackPanel>
@@ -89,13 +89,13 @@
       <Grid Grid.Row="0" Margin="0,0,0,22">
         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <StackPanel>
-          <TextBlock x:Name="PageEyebrow" Text="SENTINEL // TACTICAL INTERFACE" FontSize="9" Foreground="#C6FF00" FontWeight="Bold" CharacterSpacing="150"/>
-          <TextBlock x:Name="PageTitle" Text="SYSTEM OVERVIEW" FontSize="28" FontWeight="Black" CharacterSpacing="50" Margin="0,5,0,0"/>
+          <TextBlock x:Name="PageEyebrow" Text="SENTINEL // TACTICAL INTERFACE" FontSize="9" Foreground="#C6FF00" FontWeight="Bold"/>
+          <TextBlock x:Name="PageTitle" Text="SYSTEM OVERVIEW" FontSize="28" FontWeight="Black" Margin="0,5,0,0"/>
         </StackPanel>
         <Border Grid.Column="1" Background="#171C23" BorderBrush="#333B46" BorderThickness="1" Padding="13,9" VerticalAlignment="Center">
           <StackPanel Orientation="Horizontal">
             <Ellipse x:Name="ConnectionDot" Width="7" Height="7" Fill="#FF304F" Margin="0,0,9,0"/>
-            <TextBlock x:Name="ConnectionText" Text="CORE OFFLINE" FontSize="10" Foreground="#D0D5DC" FontWeight="Bold" CharacterSpacing="60"/>
+            <TextBlock x:Name="ConnectionText" Text="CORE OFFLINE" FontSize="10" Foreground="#D0D5DC" FontWeight="Bold"/>
           </StackPanel>
         </Border>
       </Grid>
@@ -109,12 +109,12 @@
                   <Grid.ColumnDefinitions><ColumnDefinition Width="7"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                   <Border Background="#FF304F"/>
                   <StackPanel Grid.Column="1" Margin="20,18">
-                    <TextBlock Text="THREAT STATUS // BUILD PREVIEW" Foreground="#FF647B" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock Text="THREAT STATUS // BUILD PREVIEW" Foreground="#FF647B" FontSize="9" FontWeight="Bold"/>
                     <TextBlock Text="Protection systems are not active" FontSize="21" FontWeight="Bold" Margin="0,8,0,5"/>
                     <TextBlock Text="The Sentinel interface is online. Real-time antivirus protection is still in development." Foreground="#A8B0BA" FontSize="12" TextWrapping="Wrap" MaxWidth="700"/>
                   </StackPanel>
                   <Border Grid.Column="2" Background="#301820" BorderBrush="#FF304F" BorderThickness="1" Padding="14,10" Margin="0,0,20,0" VerticalAlignment="Center">
-                    <TextBlock Text="●  UNPROTECTED" Foreground="#FF647B" FontSize="10" FontWeight="Black" CharacterSpacing="60"/>
+                    <TextBlock Text="●  UNPROTECTED" Foreground="#FF647B" FontSize="10" FontWeight="Black"/>
                   </Border>
                 </Grid>
               </Border>
@@ -123,25 +123,25 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                 <Border Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="17" Margin="0,0,6,0">
                   <StackPanel>
-                    <TextBlock Text="CPU LOAD" Foreground="#7F8A98" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock Text="CPU LOAD" Foreground="#7F8A98" FontSize="9" FontWeight="Bold"/>
                     <TextBlock x:Name="CpuValueText" Text="—" FontSize="33" FontWeight="Black" Margin="0,8,0,0"/>
                     <Border Height="3" Background="#2A313A" Margin="0,10,0,7"><Border Background="#C6FF00" HorizontalAlignment="Left" Width="42"/></Border>
-                    <TextBlock Text="TOTAL PROCESSOR USAGE" Foreground="#687380" FontSize="8" CharacterSpacing="80"/>
+                    <TextBlock Text="TOTAL PROCESSOR USAGE" Foreground="#687380" FontSize="8"/>
                   </StackPanel>
                 </Border>
                 <Border Grid.Column="1" Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="17" Margin="3,0">
                   <StackPanel>
-                    <TextBlock Text="MEMORY" Foreground="#7F8A98" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock Text="MEMORY" Foreground="#7F8A98" FontSize="9" FontWeight="Bold"/>
                     <TextBlock x:Name="MemoryValueText" Text="—" FontSize="33" FontWeight="Black" Margin="0,8,0,0"/>
                     <Border Height="3" Background="#2A313A" Margin="0,10,0,7"><Border Background="#31D7FF" HorizontalAlignment="Left" Width="58"/></Border>
-                    <TextBlock Text="PHYSICAL MEMORY USAGE" Foreground="#687380" FontSize="8" CharacterSpacing="80"/>
+                    <TextBlock Text="PHYSICAL MEMORY USAGE" Foreground="#687380" FontSize="8"/>
                   </StackPanel>
                 </Border>
                 <Border Grid.Column="2" Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="17" Margin="6,0,0,0">
                   <StackPanel>
-                    <TextBlock Text="SECURITY CORE" Foreground="#7F8A98" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock Text="SECURITY CORE" Foreground="#7F8A98" FontSize="9" FontWeight="Bold"/>
                     <TextBlock Text="OFFLINE" FontSize="22" FontWeight="Black" Foreground="#FF526B" Margin="0,12,0,9"/>
-                    <TextBlock Text="REAL-TIME MODULE // DEV" Foreground="#687380" FontSize="8" CharacterSpacing="80"/>
+                    <TextBlock Text="REAL-TIME MODULE // DEV" Foreground="#687380" FontSize="8"/>
                   </StackPanel>
                 </Border>
               </Grid>
@@ -151,18 +151,18 @@
                 <Border Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="18" Margin="0,0,6,0">
                   <StackPanel>
                     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                      <TextBlock Text="LIVE TELEMETRY" FontSize="11" FontWeight="Bold" CharacterSpacing="100"/>
-                      <TextBlock Grid.Column="1" Text="● SYSTEM" Foreground="#C6FF00" FontSize="8" FontWeight="Bold" CharacterSpacing="80"/>
+                      <TextBlock Text="LIVE TELEMETRY" FontSize="11" FontWeight="Bold"/>
+                      <TextBlock Grid.Column="1" Text="● SYSTEM" Foreground="#C6FF00" FontSize="8" FontWeight="Bold"/>
                     </Grid>
                     <Border Height="1" Background="#303843" Margin="0,13,0,12"/>
                     <TextBlock x:Name="LastUpdatedText" Text="Awaiting telemetry from Sentinel Core…" Foreground="#B5BDC7" FontSize="11" Margin="0,0,0,12"/>
-                    <TextBlock Text="GPU  /  THERMALS  /  STORAGE  /  NETWORK" Foreground="#65717E" FontSize="9" CharacterSpacing="50"/>
+                    <TextBlock Text="GPU  /  THERMALS  /  STORAGE  /  NETWORK" Foreground="#65717E" FontSize="9"/>
                     <TextBlock Text="Additional telemetry modules are in development." Foreground="#7F8A98" FontSize="10" Margin="0,6,0,0"/>
                   </StackPanel>
                 </Border>
                 <Border Grid.Column="1" Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="18" Margin="6,0,0,0">
                   <StackPanel>
-                    <TextBlock Text="QUICK DEPLOY" FontSize="11" FontWeight="Bold" CharacterSpacing="100" Margin="0,0,0,12"/>
+                    <TextBlock Text="QUICK DEPLOY" FontSize="11" FontWeight="Bold" Margin="0,0,0,12"/>
                     <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Stretch" Click="Scan_Click" Content="OPEN SCANNER  →"/>
                     <Button Style="{StaticResource NavButton}" HorizontalAlignment="Stretch" Click="Quarantine_Click" Content="VIEW QUARANTINE" Margin="0,7,0,0"/>
                   </StackPanel>
@@ -172,8 +172,8 @@
               <Border Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="18">
                 <StackPanel>
                   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                    <TextBlock Text="MISSION PROGRESS" FontSize="11" FontWeight="Bold" CharacterSpacing="100"/>
-                    <TextBlock Grid.Column="1" Text="DEVELOPMENT BUILD" Foreground="#C6FF00" FontSize="8" FontWeight="Bold" CharacterSpacing="90"/>
+                    <TextBlock Text="MISSION PROGRESS" FontSize="11" FontWeight="Bold"/>
+                    <TextBlock Grid.Column="1" Text="DEVELOPMENT BUILD" Foreground="#C6FF00" FontSize="8" FontWeight="Bold"/>
                   </Grid>
                   <Border Height="1" Background="#303843" Margin="0,13,0,12"/>
                   <TextBlock Text="Windows foundation, WPF interface, CPU/RAM telemetry, ClamAV adapter and encrypted quarantine vault are present." Foreground="#A8B0BA" FontSize="11" TextWrapping="Wrap"/>
@@ -187,12 +187,12 @@
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                   <StackPanel>
-                    <TextBlock Text="COMPTE SENTINEL" Foreground="#C6FF00" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock Text="COMPTE SENTINEL" Foreground="#C6FF00" FontSize="9" FontWeight="Bold"/>
                     <TextBlock Text="Créez votre espace utilisateur" FontSize="22" FontWeight="Bold" Margin="0,8,0,5"/>
                     <TextBlock Text="Un seul espace pour votre profil, vos appareils et vos préférences de sécurité." Foreground="#A8B0BA" FontSize="12" TextWrapping="Wrap" MaxWidth="700"/>
                   </StackPanel>
                   <Border Grid.Column="1" Background="#20251A" BorderBrush="#58652C" BorderThickness="1" Padding="11,8" VerticalAlignment="Center">
-                    <TextBlock Text="INSCRIPTIONS À VENIR" Foreground="#D5F278" FontSize="9" FontWeight="Bold" CharacterSpacing="65"/>
+                    <TextBlock Text="INSCRIPTIONS À VENIR" Foreground="#D5F278" FontSize="9" FontWeight="Bold"/>
                   </Border>
                 </Grid>
               </Border>
@@ -202,8 +202,8 @@
                 <Border Background="#12171D" BorderBrush="#34413E" BorderThickness="1" Padding="18" Margin="0,0,7,0">
                   <StackPanel>
                     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                      <TextBlock Text="SENTINEL ESSENTIEL" FontSize="12" FontWeight="Bold" CharacterSpacing="55"/>
-                      <TextBlock Grid.Column="1" Text="FORMULE GRATUITE" Foreground="#C6FF00" FontSize="9" FontWeight="Bold" CharacterSpacing="45"/>
+                      <TextBlock Text="SENTINEL ESSENTIEL" FontSize="12" FontWeight="Bold"/>
+                      <TextBlock Grid.Column="1" Text="FORMULE GRATUITE" Foreground="#C6FF00" FontSize="9" FontWeight="Bold"/>
                     </Grid>
                     <TextBlock Text="0 €" FontSize="27" FontWeight="Bold" Margin="0,12,0,2"/>
                     <TextBlock Text="Pour découvrir Sentinel sur un appareil." Foreground="#A8B0BA" FontSize="11"/>
@@ -217,8 +217,8 @@
                 <Border Grid.Column="1" Background="#151B19" BorderBrush="#748B2E" BorderThickness="1" Padding="18" Margin="7,0,0,0">
                   <StackPanel>
                     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                      <TextBlock Text="SENTINEL PLUS" FontSize="12" FontWeight="Bold" CharacterSpacing="55"/>
-                      <TextBlock Grid.Column="1" Text="FORMULE PAYANTE" Foreground="#D5F278" FontSize="9" FontWeight="Bold" CharacterSpacing="45"/>
+                      <TextBlock Text="SENTINEL PLUS" FontSize="12" FontWeight="Bold"/>
+                      <TextBlock Grid.Column="1" Text="FORMULE PAYANTE" Foreground="#D5F278" FontSize="9" FontWeight="Bold"/>
                     </Grid>
                     <TextBlock Text="Tarif à définir" FontSize="22" FontWeight="Bold" Margin="0,14,0,3"/>
                     <TextBlock Text="Une offre avancée, proposée pour une prochaine version." Foreground="#A8B0BA" FontSize="11" TextWrapping="Wrap"/>
@@ -235,11 +235,11 @@
                 <StackPanel>
                   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <StackPanel>
-                      <TextBlock Text="INSCRIPTION" Foreground="#C6FF00" FontSize="9" FontWeight="Bold" CharacterSpacing="120"/>
+                      <TextBlock Text="INSCRIPTION" Foreground="#C6FF00" FontSize="9" FontWeight="Bold"/>
                       <TextBlock Text="Créer un compte Sentinel" FontSize="17" FontWeight="Bold" Margin="0,5,0,3"/>
                       <TextBlock Text="Choisissez une formule, puis préparez votre profil." Foreground="#A8B0BA" FontSize="11"/>
                     </StackPanel>
-                    <TextBlock Grid.Column="1" Text="PRÉINSCRIPTION" Foreground="#FFCF74" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" CharacterSpacing="65"/>
+                    <TextBlock Grid.Column="1" Text="PRÉINSCRIPTION" Foreground="#FFCF74" FontSize="9" FontWeight="Bold" VerticalAlignment="Center"/>
                   </Grid>
                   <Grid Margin="0,16,0,0">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -266,10 +266,10 @@
               <Border Background="{StaticResource Panel}" BorderBrush="#343B45" BorderThickness="1" Padding="24">
                 <StackPanel>
                   <TextBlock x:Name="FeatureIcon" Text="◈" FontSize="28" Foreground="#C6FF00"/>
-                  <TextBlock x:Name="FeatureTitle" Text="SHIELD" FontSize="24" FontWeight="Black" CharacterSpacing="80" Margin="0,10,0,6"/>
+                  <TextBlock x:Name="FeatureTitle" Text="SHIELD" FontSize="24" FontWeight="Black" Margin="0,10,0,6"/>
                   <TextBlock x:Name="FeatureDescription" TextWrapping="Wrap" Foreground="#A8B0BA" FontSize="13" MaxWidth="760"/>
                   <Border Background="#301820" BorderBrush="#FF304F" BorderThickness="1" Padding="12" Margin="0,22,0,0" HorizontalAlignment="Left">
-                    <TextBlock Text="DEVELOPMENT BUILD // PROTECTION INACTIVE" Foreground="#FF647B" FontSize="9" FontWeight="Bold" CharacterSpacing="70"/>
+                    <TextBlock Text="DEVELOPMENT BUILD // PROTECTION INACTIVE" Foreground="#FF647B" FontSize="9" FontWeight="Bold"/>
                   </Border>
                   <TextBlock Text="This section is part of the preview interface. Controls will be enabled when the associated engine and safety checks are ready." Foreground="#7F8A98" FontSize="11" TextWrapping="Wrap" Margin="0,18,0,0"/>
                 </StackPanel>
