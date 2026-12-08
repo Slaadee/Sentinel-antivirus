@@ -182,6 +182,86 @@
               </Border>
             </StackPanel>
 
+            <StackPanel x:Name="UserSpacePage" Visibility="Collapsed">
+              <Border Background="#151B21" BorderBrush="#343D46" BorderThickness="1" Padding="22" Margin="0,0,0,16">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock Text="COMPTE SENTINEL" Foreground="#C6FF00" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock Text="Créez votre espace utilisateur" FontSize="22" FontWeight="Bold" Margin="0,8,0,5"/>
+                    <TextBlock Text="Un seul espace pour votre profil, vos appareils et vos préférences de sécurité." Foreground="#A8B0BA" FontSize="12" TextWrapping="Wrap" MaxWidth="700"/>
+                  </StackPanel>
+                  <Border Grid.Column="1" Background="#20251A" BorderBrush="#58652C" BorderThickness="1" Padding="11,8" VerticalAlignment="Center">
+                    <TextBlock Text="INSCRIPTIONS À VENIR" Foreground="#D5F278" FontSize="9" FontWeight="Bold" CharacterSpacing="65"/>
+                  </Border>
+                </Grid>
+              </Border>
+
+              <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border Background="#12171D" BorderBrush="#34413E" BorderThickness="1" Padding="18" Margin="0,0,7,0">
+                  <StackPanel>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                      <TextBlock Text="SENTINEL ESSENTIEL" FontSize="12" FontWeight="Bold" CharacterSpacing="55"/>
+                      <TextBlock Grid.Column="1" Text="FORMULE GRATUITE" Foreground="#C6FF00" FontSize="9" FontWeight="Bold" CharacterSpacing="45"/>
+                    </Grid>
+                    <TextBlock Text="0 €" FontSize="27" FontWeight="Bold" Margin="0,12,0,2"/>
+                    <TextBlock Text="Pour découvrir Sentinel sur un appareil." Foreground="#A8B0BA" FontSize="11"/>
+                    <Border Height="1" Background="#303843" Margin="0,13,0,11"/>
+                    <TextBlock Text="✓  Tableau de bord local" Foreground="#D8DEE2" FontSize="11" Margin="0,3"/>
+                    <TextBlock Text="◷  Analyses à la demande — en préparation" Foreground="#A8B0BA" FontSize="11" TextWrapping="Wrap" Margin="0,3"/>
+                    <TextBlock Text="◷  Quarantaine — intégration en cours" Foreground="#A8B0BA" FontSize="11" TextWrapping="Wrap" Margin="0,3"/>
+                    <RadioButton GroupName="SentinelPlan" IsChecked="True" Content="Sélectionner Essentiel" Foreground="#E8EDF0" FontSize="11" Margin="0,13,0,0"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="#151B19" BorderBrush="#748B2E" BorderThickness="1" Padding="18" Margin="7,0,0,0">
+                  <StackPanel>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                      <TextBlock Text="SENTINEL PLUS" FontSize="12" FontWeight="Bold" CharacterSpacing="55"/>
+                      <TextBlock Grid.Column="1" Text="FORMULE PAYANTE" Foreground="#D5F278" FontSize="9" FontWeight="Bold" CharacterSpacing="45"/>
+                    </Grid>
+                    <TextBlock Text="Tarif à définir" FontSize="22" FontWeight="Bold" Margin="0,14,0,3"/>
+                    <TextBlock Text="Une offre avancée, proposée pour une prochaine version." Foreground="#A8B0BA" FontSize="11" TextWrapping="Wrap"/>
+                    <Border Height="1" Background="#394333" Margin="0,13,0,11"/>
+                    <TextBlock Text="◷  Protection en temps réel — prévue" Foreground="#D8DEE2" FontSize="11" TextWrapping="Wrap" Margin="0,3"/>
+                    <TextBlock Text="◷  Protection Web — à l’étude" Foreground="#D8DEE2" FontSize="11" TextWrapping="Wrap" Margin="0,3"/>
+                    <TextBlock Text="◷  Gestion de plusieurs appareils — prévue" Foreground="#D8DEE2" FontSize="11" TextWrapping="Wrap" Margin="0,3"/>
+                    <RadioButton GroupName="SentinelPlan" Content="Choisir Plus (bientôt)" Foreground="#E8EDF0" FontSize="11" Margin="0,13,0,0"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+
+              <Border Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="20">
+                <StackPanel>
+                  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel>
+                      <TextBlock Text="INSCRIPTION" Foreground="#C6FF00" FontSize="9" FontWeight="Bold" CharacterSpacing="120"/>
+                      <TextBlock Text="Créer un compte Sentinel" FontSize="17" FontWeight="Bold" Margin="0,5,0,3"/>
+                      <TextBlock Text="Choisissez une formule, puis préparez votre profil." Foreground="#A8B0BA" FontSize="11"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="PRÉINSCRIPTION" Foreground="#FFCF74" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" CharacterSpacing="65"/>
+                  </Grid>
+                  <Grid Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Grid.ColumnSpan="2">
+                      <TextBlock Text="Adresse e-mail" Foreground="#C8D0D5" FontSize="10" Margin="0,0,0,5"/>
+                      <TextBox IsEnabled="False" Height="36" Background="#0D1116" Foreground="#78838B" BorderBrush="#343D46" Padding="10,8" Text="nom@exemple.fr"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,12,7,0">
+                      <TextBlock Text="Mot de passe" Foreground="#C8D0D5" FontSize="10" Margin="0,0,0,5"/>
+                      <PasswordBox IsEnabled="False" Height="36" Background="#0D1116" Foreground="#78838B" BorderBrush="#343D46" Padding="10,8"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="7,12,0,0">
+                      <TextBlock Text="Confirmer le mot de passe" Foreground="#C8D0D5" FontSize="10" Margin="0,0,0,5"/>
+                      <PasswordBox IsEnabled="False" Height="36" Background="#0D1116" Foreground="#78838B" BorderBrush="#343D46" Padding="10,8"/>
+                    </StackPanel>
+                    <Button Grid.Row="2" Grid.ColumnSpan="2" IsEnabled="False" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Content="Les inscriptions seront bientôt ouvertes" Margin="0,16,0,0" Padding="16,10"/>
+                  </Grid>
+                  <TextBlock Text="Les formules, tarifs, inscriptions et paiements ne sont pas encore activés. Aucun compte ni renseignement saisi n’est enregistré dans cette préversion." Foreground="#87939B" FontSize="10" TextWrapping="Wrap" Margin="0,13,0,0"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
             <StackPanel x:Name="FeaturePage" Visibility="Collapsed">
               <Border Background="{StaticResource Panel}" BorderBrush="#343B45" BorderThickness="1" Padding="24">
                 <StackPanel>
