@@ -1,95 +1,102 @@
 <Window x:Class="Sentinel.UI.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Sentinel" Height="860" Width="1440" MinHeight="720" MinWidth="1120"
-        Background="#080D18" Foreground="#F4F7FB" WindowStartupLocation="CenterScreen"
+        Title="SENTINEL // SECURITY SYSTEM" Height="860" Width="1440" MinHeight="720" MinWidth="1120"
+        Background="#090B0F" Foreground="#F2F4F7" WindowStartupLocation="CenterScreen"
         Loaded="Window_Loaded">
   <Window.Resources>
-    <SolidColorBrush x:Key="Panel" Color="#111A2B"/>
-    <SolidColorBrush x:Key="PanelAlt" Color="#172238"/>
-    <SolidColorBrush x:Key="Muted" Color="#91A0B8"/>
-    <SolidColorBrush x:Key="Accent" Color="#54D6B0"/>
+    <SolidColorBrush x:Key="Panel" Color="#12161D"/>
+    <SolidColorBrush x:Key="PanelAlt" Color="#191F28"/>
+    <SolidColorBrush x:Key="Muted" Color="#7F8A98"/>
+    <SolidColorBrush x:Key="Accent" Color="#C6FF00"/>
+    <SolidColorBrush x:Key="Danger" Color="#FF304F"/>
     <Style x:Key="NavButton" TargetType="Button">
-      <Setter Property="Foreground" Value="#AAB7CC"/>
+      <Setter Property="Foreground" Value="#A7B0BB"/>
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
       <Setter Property="HorizontalContentAlignment" Value="Left"/>
-      <Setter Property="Padding" Value="16,13"/>
-      <Setter Property="Margin" Value="0,3"/>
-      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Padding" Value="14,12"/>
+      <Setter Property="Margin" Value="0,2"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="NavBorder" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+            <Border x:Name="NavBorder" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="{TemplateBinding Padding}">
               <ContentPresenter VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#1B2940"/><Setter Property="Foreground" Value="#FFFFFF"/></Trigger>
-              <Trigger Property="IsPressed" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#243650"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#1A2029"/><Setter Property="Foreground" Value="#FFFFFF"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#242B35"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
       </Setter>
     </Style>
     <Style x:Key="PrimaryButton" TargetType="Button">
-      <Setter Property="Foreground" Value="#07131A"/>
-      <Setter Property="Background" Value="#54D6B0"/>
+      <Setter Property="Foreground" Value="#0A0C0F"/>
+      <Setter Property="Background" Value="#C6FF00"/>
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Padding" Value="18,11"/>
-      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="18,12"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="12"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
-        <Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value>
+        <Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value>
       </Setter>
     </Style>
   </Window.Resources>
 
   <Grid>
-    <Grid.ColumnDefinitions><ColumnDefinition Width="248"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-    <Border Grid.Column="0" Background="#0D1524" BorderBrush="#1C2940" BorderThickness="0,0,1,0">
-      <DockPanel Margin="18,22">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="238"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Background="#0D1015" BorderBrush="#252B34" BorderThickness="0,0,1,0">
+      <DockPanel Margin="16,20">
         <StackPanel DockPanel.Dock="Top">
-          <StackPanel Orientation="Horizontal" Margin="5,4,0,34">
-            <Border Width="38" Height="38" CornerRadius="11" Background="#153B3A">
-              <TextBlock Text="S" Foreground="#54D6B0" FontSize="25" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Grid Margin="4,2,0,34">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Width="40" Height="40" Background="#C6FF00" VerticalAlignment="Center">
+              <TextBlock Text="S" Foreground="#090B0F" FontSize="28" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-              <TextBlock Text="SENTINEL" FontSize="18" FontWeight="Bold"/>
-              <TextBlock Text="PC SECURITY" FontSize="9" Foreground="#71819B"/>
+            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+              <TextBlock Text="SENTINEL" FontSize="19" FontWeight="Black" CharacterSpacing="110"/>
+              <TextBlock Text="TACTICAL SECURITY" FontSize="9" Foreground="#C6FF00" FontWeight="Bold" CharacterSpacing="180" Margin="0,3,0,0"/>
             </StackPanel>
-          </StackPanel>
-          <TextBlock Text="ESPACE DE TRAVAIL" FontSize="10" Foreground="#687994" FontWeight="SemiBold" Margin="8,0,0,10"/>
-          <Button x:Name="DashboardNav" Style="{StaticResource NavButton}" Click="Dashboard_Click" Background="#1B2940" Foreground="#FFFFFF"><StackPanel Orientation="Horizontal"><TextBlock Text="◈" Width="28" Foreground="#54D6B0"/><TextBlock Text="Vue d’ensemble"/></StackPanel></Button>
-          <Button Style="{StaticResource NavButton}" Click="Protection_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⛨" Width="28"/><TextBlock Text="Protection"/></StackPanel></Button>
-          <Button Style="{StaticResource NavButton}" Click="Scan_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⌕" Width="28"/><TextBlock Text="Analyses"/></StackPanel></Button>
-          <Button Style="{StaticResource NavButton}" Click="Quarantine_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="▣" Width="28"/><TextBlock Text="Quarantaine"/></StackPanel></Button>
-          <Button Style="{StaticResource NavButton}" Click="History_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="◷" Width="28"/><TextBlock Text="Historique"/></StackPanel></Button>
-          <TextBlock Text="CONFIGURATION" FontSize="10" Foreground="#687994" FontWeight="SemiBold" Margin="8,30,0,10"/>
-          <Button Style="{StaticResource NavButton}" Click="Settings_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⚙" Width="28"/><TextBlock Text="Paramètres"/></StackPanel></Button>
+          </Grid>
+          <TextBlock Text="COMMAND CENTER" FontSize="9" Foreground="#687380" FontWeight="Bold" CharacterSpacing="160" Margin="10,0,0,9"/>
+          <Button x:Name="DashboardNav" Style="{StaticResource NavButton}" Click="Dashboard_Click" Background="#1A2029" Foreground="#FFFFFF">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="▰" Width="27" Foreground="#C6FF00"/><TextBlock Text="OVERVIEW"/></StackPanel>
+          </Button>
+          <Button Style="{StaticResource NavButton}" Click="Protection_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="◈" Width="27"/><TextBlock Text="SHIELD"/></StackPanel></Button>
+          <Button Style="{StaticResource NavButton}" Click="Scan_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⌕" Width="27"/><TextBlock Text="SCANNER"/></StackPanel></Button>
+          <Button Style="{StaticResource NavButton}" Click="Quarantine_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="▣" Width="27"/><TextBlock Text="QUARANTINE"/></StackPanel></Button>
+          <Button Style="{StaticResource NavButton}" Click="History_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="◷" Width="27"/><TextBlock Text="EVENT LOG"/></StackPanel></Button>
+          <TextBlock Text="SYSTEM" FontSize="9" Foreground="#687380" FontWeight="Bold" CharacterSpacing="160" Margin="10,28,0,9"/>
+          <Button Style="{StaticResource NavButton}" Click="Settings_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⚙" Width="27"/><TextBlock Text="SETTINGS"/></StackPanel></Button>
         </StackPanel>
-        <Border DockPanel.Dock="Bottom" Background="#111D30" CornerRadius="10" Padding="12" Margin="0,20,0,0">
+        <Border DockPanel.Dock="Bottom" Background="#151A21" BorderBrush="#303843" BorderThickness="1" Padding="12" Margin="0,18,0,0">
           <StackPanel>
-            <TextBlock Text="VERSION DE DÉVELOPPEMENT" FontSize="9" Foreground="#8292AA" FontWeight="SemiBold"/>
-            <TextBlock Text="Sentinel Preview" FontSize="13" FontWeight="SemiBold" Margin="0,5,0,2"/>
-            <TextBlock Text="Les fonctions en construction sont signalées dans l’application." FontSize="10" Foreground="#8292AA" TextWrapping="Wrap"/>
+            <StackPanel Orientation="Horizontal"><Ellipse Width="6" Height="6" Fill="#FF304F" Margin="0,0,8,0"/><TextBlock Text="PREVIEW BUILD" FontSize="9" Foreground="#FF647B" FontWeight="Bold" CharacterSpacing="100"/></StackPanel>
+            <TextBlock Text="Sentinel // v0.1" FontSize="13" FontWeight="Bold" Margin="0,8,0,3"/>
+            <TextBlock Text="Security modules are under active development." FontSize="10" Foreground="#7F8A98" TextWrapping="Wrap"/>
           </StackPanel>
         </Border>
       </DockPanel>
     </Border>
 
-    <Grid Grid.Column="1" Margin="34,26,34,28">
+    <Grid Grid.Column="1" Margin="30,23,30,24">
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-      <Grid Grid.Row="0" Margin="0,0,0,26">
+      <Grid Grid.Row="0" Margin="0,0,0,22">
         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <StackPanel>
-          <TextBlock x:Name="PageEyebrow" Text="CENTRE DE CONTRÔLE" FontSize="10" Foreground="#8292AA" FontWeight="SemiBold"/>
-          <TextBlock x:Name="PageTitle" Text="Vue d’ensemble" FontSize="29" FontWeight="SemiBold" Margin="0,5,0,0"/>
+          <TextBlock x:Name="PageEyebrow" Text="SENTINEL // TACTICAL INTERFACE" FontSize="9" Foreground="#C6FF00" FontWeight="Bold" CharacterSpacing="150"/>
+          <TextBlock x:Name="PageTitle" Text="SYSTEM OVERVIEW" FontSize="28" FontWeight="Black" CharacterSpacing="50" Margin="0,5,0,0"/>
         </StackPanel>
-        <Border Grid.Column="1" Background="#172238" CornerRadius="18" Padding="13,8" VerticalAlignment="Center">
+        <Border Grid.Column="1" Background="#171C23" BorderBrush="#333B46" BorderThickness="1" Padding="13,9" VerticalAlignment="Center">
           <StackPanel Orientation="Horizontal">
-            <Ellipse x:Name="ConnectionDot" Width="7" Height="7" Fill="#E6AE55" Margin="0,0,8,0"/>
-            <TextBlock x:Name="ConnectionText" Text="Service non connecté" FontSize="11" Foreground="#C3CDDC"/>
+            <Ellipse x:Name="ConnectionDot" Width="7" Height="7" Fill="#FF304F" Margin="0,0,9,0"/>
+            <TextBlock x:Name="ConnectionText" Text="CORE OFFLINE" FontSize="10" Foreground="#D0D5DC" FontWeight="Bold" CharacterSpacing="60"/>
           </StackPanel>
         </Border>
       </Grid>
@@ -97,79 +104,98 @@
       <Grid Grid.Row="1">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
           <Grid>
-          <StackPanel x:Name="DashboardPage">
-            <Border Background="#142438" BorderBrush="#24445A" BorderThickness="1" CornerRadius="14" Padding="22" Margin="0,0,0,18">
-              <Grid>
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel>
-                  <TextBlock Text="ÉTAT DE SÉCURITÉ" Foreground="#91A0B8" FontSize="10" FontWeight="SemiBold"/>
-                  <TextBlock Text="Sentinel est en développement" FontSize="21" FontWeight="SemiBold" Margin="0,8,0,5"/>
-                  <TextBlock Text="Le tableau de bord fonctionne, mais la protection antivirus en temps réel n’est pas encore activée." Foreground="#B3C0D2" FontSize="12" TextWrapping="Wrap" MaxWidth="680"/>
-                </StackPanel>
-                <Border Grid.Column="1" Background="#49351F" CornerRadius="9" Padding="13,8" VerticalAlignment="Center">
-                  <TextBlock Text="APERÇU • NON PROTÉGÉ" Foreground="#FFD18A" FontSize="10" FontWeight="Bold"/>
+            <StackPanel x:Name="DashboardPage">
+              <Border Background="#171B22" BorderBrush="#343B45" BorderThickness="1" Padding="0" Margin="0,0,0,16">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="7"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Border Background="#FF304F"/>
+                  <StackPanel Grid.Column="1" Margin="20,18">
+                    <TextBlock Text="THREAT STATUS // BUILD PREVIEW" Foreground="#FF647B" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock Text="Protection systems are not active" FontSize="21" FontWeight="Bold" Margin="0,8,0,5"/>
+                    <TextBlock Text="The Sentinel interface is online. Real-time antivirus protection is still in development." Foreground="#A8B0BA" FontSize="12" TextWrapping="Wrap" MaxWidth="700"/>
+                  </StackPanel>
+                  <Border Grid.Column="2" Background="#301820" BorderBrush="#FF304F" BorderThickness="1" Padding="14,10" Margin="0,0,20,0" VerticalAlignment="Center">
+                    <TextBlock Text="●  UNPROTECTED" Foreground="#FF647B" FontSize="10" FontWeight="Black" CharacterSpacing="60"/>
+                  </Border>
+                </Grid>
+              </Border>
+
+              <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="17" Margin="0,0,6,0">
+                  <StackPanel>
+                    <TextBlock Text="CPU LOAD" Foreground="#7F8A98" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock x:Name="CpuValueText" Text="—" FontSize="33" FontWeight="Black" Margin="0,8,0,0"/>
+                    <Border Height="3" Background="#2A313A" Margin="0,10,0,7"><Border Background="#C6FF00" HorizontalAlignment="Left" Width="42"/></Border>
+                    <TextBlock Text="TOTAL PROCESSOR USAGE" Foreground="#687380" FontSize="8" CharacterSpacing="80"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="17" Margin="3,0">
+                  <StackPanel>
+                    <TextBlock Text="MEMORY" Foreground="#7F8A98" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock x:Name="MemoryValueText" Text="—" FontSize="33" FontWeight="Black" Margin="0,8,0,0"/>
+                    <Border Height="3" Background="#2A313A" Margin="0,10,0,7"><Border Background="#31D7FF" HorizontalAlignment="Left" Width="58"/></Border>
+                    <TextBlock Text="PHYSICAL MEMORY USAGE" Foreground="#687380" FontSize="8" CharacterSpacing="80"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="17" Margin="6,0,0,0">
+                  <StackPanel>
+                    <TextBlock Text="SECURITY CORE" Foreground="#7F8A98" FontSize="9" FontWeight="Bold" CharacterSpacing="140"/>
+                    <TextBlock Text="OFFLINE" FontSize="22" FontWeight="Black" Foreground="#FF526B" Margin="0,12,0,9"/>
+                    <TextBlock Text="REAL-TIME MODULE // DEV" Foreground="#687380" FontSize="8" CharacterSpacing="80"/>
+                  </StackPanel>
                 </Border>
               </Grid>
-            </Border>
 
-            <UniformGrid Columns="2" Margin="0,0,0,18">
-              <Border Background="{StaticResource Panel}" CornerRadius="12" Padding="20" Margin="0,0,9,0">
-                <StackPanel>
-                  <TextBlock Text="PROCESSEUR" Foreground="#91A0B8" FontSize="10" FontWeight="SemiBold"/>
-                  <TextBlock x:Name="CpuValueText" Text="—" FontSize="34" FontWeight="SemiBold" Margin="0,8,0,1"/>
-                  <TextBlock Text="Utilisation totale" Foreground="#91A0B8" FontSize="11"/>
-                </StackPanel>
-              </Border>
-              <Border Background="{StaticResource Panel}" CornerRadius="12" Padding="20" Margin="9,0,0,0">
-                <StackPanel>
-                  <TextBlock Text="MÉMOIRE VIVE" Foreground="#91A0B8" FontSize="10" FontWeight="SemiBold"/>
-                  <TextBlock x:Name="MemoryValueText" Text="—" FontSize="34" FontWeight="SemiBold" Margin="0,8,0,1"/>
-                  <TextBlock Text="Mémoire physique utilisée" Foreground="#91A0B8" FontSize="11"/>
-                </StackPanel>
-              </Border>
-            </UniformGrid>
-
-            <Grid Margin="0,0,0,18">
-              <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-              <Border Background="{StaticResource Panel}" CornerRadius="12" Padding="20" Margin="0,0,9,0">
-                <StackPanel>
-                  <TextBlock Text="SURVEILLANCE DU SYSTÈME" FontSize="12" FontWeight="SemiBold"/>
-                  <TextBlock x:Name="LastUpdatedText" Text="En attente de mesures du service…" Foreground="#91A0B8" FontSize="11" Margin="0,7,0,17"/>
-                  <TextBlock Text="GPU, températures, stockage et réseau" Foreground="#D5DEEA" FontSize="12"/>
-                  <TextBlock Text="Connecteurs en cours de développement" Foreground="#91A0B8" FontSize="10" Margin="0,4,0,0"/>
-                </StackPanel>
-              </Border>
-              <Border Grid.Column="1" Background="{StaticResource Panel}" CornerRadius="12" Padding="20" Margin="9,0,0,0">
-                <StackPanel>
-                  <TextBlock Text="ACTIONS RAPIDES" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,12"/>
-                  <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Stretch" Click="Scan_Click" Content="Ouvrir les analyses"/>
-                  <Button Style="{StaticResource NavButton}" HorizontalAlignment="Stretch" Click="Quarantine_Click" Content="Consulter la quarantaine" Margin="0,7,0,0"/>
-                </StackPanel>
-              </Border>
-            </Grid>
-
-            <Border Background="{StaticResource Panel}" CornerRadius="12" Padding="20">
-              <StackPanel>
-                <TextBlock Text="AVANCEMENT DU PROJET" FontSize="12" FontWeight="SemiBold"/>
-                <TextBlock Text="Socle Windows, interface WPF, surveillance CPU/RAM, adaptateur ClamAV et coffre de quarantaine chiffré sont présents dans le dépôt." Foreground="#AAB7CC" FontSize="12" TextWrapping="Wrap" Margin="0,9,0,0"/>
-                <TextBlock Text="Les protections temps réel, l’orchestration complète et les commandes de quarantaine depuis l’interface restent à développer." Foreground="#AAB7CC" FontSize="12" TextWrapping="Wrap" Margin="0,7,0,0"/>
-              </StackPanel>
-            </Border>
-          </StackPanel>
-
-          <StackPanel x:Name="FeaturePage" Visibility="Collapsed">
-            <Border Background="{StaticResource Panel}" CornerRadius="14" Padding="26">
-              <StackPanel>
-                <TextBlock x:Name="FeatureIcon" Text="⛨" FontSize="28" Foreground="#54D6B0"/>
-                <TextBlock x:Name="FeatureTitle" Text="Protection" FontSize="23" FontWeight="SemiBold" Margin="0,10,0,6"/>
-                <TextBlock x:Name="FeatureDescription" TextWrapping="Wrap" Foreground="#AAB7CC" FontSize="13" MaxWidth="760"/>
-                <Border Background="#49351F" CornerRadius="8" Padding="12" Margin="0,22,0,0" HorizontalAlignment="Left">
-                  <TextBlock Text="EN DÉVELOPPEMENT — PAS DE PROTECTION ACTIVE" Foreground="#FFD18A" FontSize="10" FontWeight="Bold"/>
+              <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="18" Margin="0,0,6,0">
+                  <StackPanel>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                      <TextBlock Text="LIVE TELEMETRY" FontSize="11" FontWeight="Bold" CharacterSpacing="100"/>
+                      <TextBlock Grid.Column="1" Text="● SYSTEM" Foreground="#C6FF00" FontSize="8" FontWeight="Bold" CharacterSpacing="80"/>
+                    </Grid>
+                    <Border Height="1" Background="#303843" Margin="0,13,0,12"/>
+                    <TextBlock x:Name="LastUpdatedText" Text="Awaiting telemetry from Sentinel Core…" Foreground="#B5BDC7" FontSize="11" Margin="0,0,0,12"/>
+                    <TextBlock Text="GPU  /  THERMALS  /  STORAGE  /  NETWORK" Foreground="#65717E" FontSize="9" CharacterSpacing="50"/>
+                    <TextBlock Text="Additional telemetry modules are in development." Foreground="#7F8A98" FontSize="10" Margin="0,6,0,0"/>
+                  </StackPanel>
                 </Border>
-                <TextBlock Text="Cette section est déjà intégrée à l’interface. Les commandes seront activées uniquement lorsque leur moteur et leurs contrôles de sécurité seront prêts." Foreground="#8292AA" FontSize="12" TextWrapping="Wrap" Margin="0,18,0,0"/>
-              </StackPanel>
-            </Border>
-          </StackPanel>
+                <Border Grid.Column="1" Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="18" Margin="6,0,0,0">
+                  <StackPanel>
+                    <TextBlock Text="QUICK DEPLOY" FontSize="11" FontWeight="Bold" CharacterSpacing="100" Margin="0,0,0,12"/>
+                    <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Stretch" Click="Scan_Click" Content="OPEN SCANNER  →"/>
+                    <Button Style="{StaticResource NavButton}" HorizontalAlignment="Stretch" Click="Quarantine_Click" Content="VIEW QUARANTINE" Margin="0,7,0,0"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+
+              <Border Background="{StaticResource Panel}" BorderBrush="#29313B" BorderThickness="1" Padding="18">
+                <StackPanel>
+                  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="MISSION PROGRESS" FontSize="11" FontWeight="Bold" CharacterSpacing="100"/>
+                    <TextBlock Grid.Column="1" Text="DEVELOPMENT BUILD" Foreground="#C6FF00" FontSize="8" FontWeight="Bold" CharacterSpacing="90"/>
+                  </Grid>
+                  <Border Height="1" Background="#303843" Margin="0,13,0,12"/>
+                  <TextBlock Text="Windows foundation, WPF interface, CPU/RAM telemetry, ClamAV adapter and encrypted quarantine vault are present." Foreground="#A8B0BA" FontSize="11" TextWrapping="Wrap"/>
+                  <TextBlock Text="Real-time protection, full orchestration and quarantine controls from the interface remain in development." Foreground="#7F8A98" FontSize="10" TextWrapping="Wrap" Margin="0,7,0,0"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="FeaturePage" Visibility="Collapsed">
+              <Border Background="{StaticResource Panel}" BorderBrush="#343B45" BorderThickness="1" Padding="24">
+                <StackPanel>
+                  <TextBlock x:Name="FeatureIcon" Text="◈" FontSize="28" Foreground="#C6FF00"/>
+                  <TextBlock x:Name="FeatureTitle" Text="SHIELD" FontSize="24" FontWeight="Black" CharacterSpacing="80" Margin="0,10,0,6"/>
+                  <TextBlock x:Name="FeatureDescription" TextWrapping="Wrap" Foreground="#A8B0BA" FontSize="13" MaxWidth="760"/>
+                  <Border Background="#301820" BorderBrush="#FF304F" BorderThickness="1" Padding="12" Margin="0,22,0,0" HorizontalAlignment="Left">
+                    <TextBlock Text="DEVELOPMENT BUILD // PROTECTION INACTIVE" Foreground="#FF647B" FontSize="9" FontWeight="Bold" CharacterSpacing="70"/>
+                  </Border>
+                  <TextBlock Text="This section is part of the preview interface. Controls will be enabled when the associated engine and safety checks are ready." Foreground="#7F8A98" FontSize="11" TextWrapping="Wrap" Margin="0,18,0,0"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
           </Grid>
         </ScrollViewer>
       </Grid>
