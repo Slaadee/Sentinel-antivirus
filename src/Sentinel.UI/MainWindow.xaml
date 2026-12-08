@@ -55,8 +55,8 @@
               <TextBlock Text="S" Foreground="#54D6B0" FontSize="25" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-              <TextBlock Text="SENTINEL" FontSize="18" FontWeight="Bold" CharacterSpacing="120"/>
-              <TextBlock Text="PC SECURITY" FontSize="9" Foreground="#71819B" CharacterSpacing="180"/>
+              <TextBlock Text="SENTINEL" FontSize="18" FontWeight="Bold"/>
+              <TextBlock Text="PC SECURITY" FontSize="9" Foreground="#71819B"/>
             </StackPanel>
           </StackPanel>
           <TextBlock Text="ESPACE DE TRAVAIL" FontSize="10" Foreground="#687994" FontWeight="SemiBold" Margin="8,0,0,10"/>
@@ -83,7 +83,7 @@
       <Grid Grid.Row="0" Margin="0,0,0,26">
         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <StackPanel>
-          <TextBlock x:Name="PageEyebrow" Text="CENTRE DE CONTRÔLE" FontSize="10" Foreground="#8292AA" FontWeight="SemiBold" CharacterSpacing="150"/>
+          <TextBlock x:Name="PageEyebrow" Text="CENTRE DE CONTRÔLE" FontSize="10" Foreground="#8292AA" FontWeight="SemiBold"/>
           <TextBlock x:Name="PageTitle" Text="Vue d’ensemble" FontSize="29" FontWeight="SemiBold" Margin="0,5,0,0"/>
         </StackPanel>
         <Border Grid.Column="1" Background="#172238" CornerRadius="18" Padding="13,8" VerticalAlignment="Center">
@@ -101,7 +101,7 @@
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel>
-                  <TextBlock Text="ÉTAT DE SÉCURITÉ" Foreground="#91A0B8" FontSize="10" FontWeight="SemiBold" CharacterSpacing="130"/>
+                  <TextBlock Text="ÉTAT DE SÉCURITÉ" Foreground="#91A0B8" FontSize="10" FontWeight="SemiBold"/>
                   <TextBlock Text="Sentinel est en développement" FontSize="21" FontWeight="SemiBold" Margin="0,8,0,5"/>
                   <TextBlock Text="Le tableau de bord fonctionne, mais la protection antivirus en temps réel n’est pas encore activée." Foreground="#B3C0D2" FontSize="12" TextWrapping="Wrap" MaxWidth="680"/>
                 </StackPanel>
@@ -114,14 +114,14 @@
             <UniformGrid Columns="2" Margin="0,0,0,18">
               <Border Background="{StaticResource Panel}" CornerRadius="12" Padding="20" Margin="0,0,9,0">
                 <StackPanel>
-                  <TextBlock Text="PROCESSEUR" Foreground="#91A0B8" FontSize="10" FontWeight="SemiBold" CharacterSpacing="110"/>
+                  <TextBlock Text="PROCESSEUR" Foreground="#91A0B8" FontSize="10" FontWeight="SemiBold"/>
                   <TextBlock x:Name="CpuValueText" Text="—" FontSize="34" FontWeight="SemiBold" Margin="0,8,0,1"/>
                   <TextBlock Text="Utilisation totale" Foreground="#91A0B8" FontSize="11"/>
                 </StackPanel>
               </Border>
               <Border Background="{StaticResource Panel}" CornerRadius="12" Padding="20" Margin="9,0,0,0">
                 <StackPanel>
-                  <TextBlock Text="MÉMOIRE VIVE" Foreground="#91A0B8" FontSize="10" FontWeight="SemiBold" CharacterSpacing="110"/>
+                  <TextBlock Text="MÉMOIRE VIVE" Foreground="#91A0B8" FontSize="10" FontWeight="SemiBold"/>
                   <TextBlock x:Name="MemoryValueText" Text="—" FontSize="34" FontWeight="SemiBold" Margin="0,8,0,1"/>
                   <TextBlock Text="Mémoire physique utilisée" Foreground="#91A0B8" FontSize="11"/>
                 </StackPanel>
