@@ -91,6 +91,7 @@ public partial class MainWindow : Window
         PageTitle.Text = "Vue d’ensemble";
         DashboardPage.Visibility = Visibility.Visible;
         FeaturePage.Visibility = Visibility.Collapsed;
+        UserSpacePage.Visibility = Visibility.Collapsed;
     }
 
     private void ShowFeature(string eyebrow, string title, string icon, string description)
@@ -102,6 +103,16 @@ public partial class MainWindow : Window
         FeatureDescription.Text = description;
         DashboardPage.Visibility = Visibility.Collapsed;
         FeaturePage.Visibility = Visibility.Visible;
+        UserSpacePage.Visibility = Visibility.Collapsed;
+    }
+
+    private void ShowUserSpace()
+    {
+        PageEyebrow.Text = "COMPTE SENTINEL";
+        PageTitle.Text = "Espace utilisateur";
+        DashboardPage.Visibility = Visibility.Collapsed;
+        FeaturePage.Visibility = Visibility.Collapsed;
+        UserSpacePage.Visibility = Visibility.Visible;
     }
 
     private void Dashboard_Click(object sender, RoutedEventArgs e) => ShowDashboard();
@@ -116,6 +127,8 @@ public partial class MainWindow : Window
     private void Settings_Click(object sender, RoutedEventArgs e) =>
         ShowFeature("Configuration", "Paramètres", "⚙", "Les paramètres de protection, les exclusions, les préférences de confidentialité et les options de démarrage seront regroupés ici. Aucun réglage de protection n’est actuellement modifiable.");
     
+    private void UserSpace_Click(object sender, RoutedEventArgs e) => ShowUserSpace();
+
     private sealed record StatusResponse(int Version, bool Success, string Status, DateTimeOffset? StartedAtUtc, string? Error, SystemSnapshot? Snapshot);
     private sealed record SystemSnapshot(DateTimeOffset CapturedAtUtc, double? CpuLoadPercent, double? CpuTemperatureCelsius, double? GpuLoadPercent, double? GpuTemperatureCelsius, double? MemoryUsedPercent);
 }

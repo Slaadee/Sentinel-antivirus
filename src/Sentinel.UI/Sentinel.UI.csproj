@@ -3,9 +3,15 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\Sentinel.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <ProjectReference Include="..\Sentinel.Contracts\Sentinel.Contracts.csproj" />
+    <Resource Include="Assets\SentinelLogo.png" />
+    <Resource Include="Assets\Sentinel.ico" />
   </ItemGroup>
+  <Target Name="PrepareSentinelBrandAssets" BeforeTargets="PrepareForBuild">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\scripts\prepare-sentinel-branding.ps1&quot;" />
+  </Target>
 </Project>
