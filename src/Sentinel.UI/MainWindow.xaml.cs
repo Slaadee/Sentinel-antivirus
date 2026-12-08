@@ -18,6 +18,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         Closing += (_, _) => _lifetime.Cancel();
+        TodayText.Text = DateTime.Now.ToString("dddd d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("fr-FR")).ToUpperInvariant();
     }
 
     private async void Window_Loaded(object sender, RoutedEventArgs e)
@@ -87,34 +88,42 @@ public partial class MainWindow : Window
 
     private void ShowDashboard()
     {
-        PageEyebrow.Text = "CENTRE DE CONTRÔLE";
+        PageEyebrow.Text = "SENTINEL / ACCUEIL";
         PageTitle.Text = "Vue d’ensemble";
         DashboardPage.Visibility = Visibility.Visible;
         FeaturePage.Visibility = Visibility.Collapsed;
+        SetActiveNavigation(DashboardNav);
     }
 
     private void ShowFeature(string eyebrow, string title, string icon, string description)
     {
-        PageEyebrow.Text = eyebrow.ToUpperInvariant();
+        PageEyebrow.Text = $"SENTINEL / {eyebrow.ToUpperInvariant()}";
         PageTitle.Text = title;
+        FeatureKicker.Text = $"MODULE / {eyebrow.ToUpperInvariant()}";
+        FeatureHeading.Text = title;
         FeatureIcon.Text = icon;
-        FeatureTitle.Text = title;
         FeatureDescription.Text = description;
+        FeatureStateTitle.Text = title == "Protection" ? "Protection en temps réel inactive" : "Module en préparation";
+        FeatureStatus.Text = title == "Protection" ? "Pas de protection active" : "En développement";
         DashboardPage.Visibility = Visibility.Collapsed;
         FeaturePage.Visibility = Visibility.Visible;
     }
 
+    private void SetActiveNavigation(Button active)
+    {
+        foreach (var button in new[] { DashboardNav, ProtectionNav, ScanNav, QuarantineNav, HistoryNav, SettingsNav })
+        {
+            button.Background = button == active ? new SolidColorBrush(Color.FromRgb(34, 51, 47)) : Brushes.Transparent;
+            button.Foreground = button == active ? Brushes.White : new SolidColorBrush(Color.FromRgb(174, 185, 194));
+        }
+    }
+
     private void Dashboard_Click(object sender, RoutedEventArgs e) => ShowDashboard();
-    private void Protection_Click(object sender, RoutedEventArgs e) =>
-        ShowFeature("Bouclier", "Protection", "⛨", "Le futur centre de protection en temps réel : surveillance des fichiers, détection des menaces et état des modules. Le moteur temps réel n’est pas encore activé.");
-    private void Scan_Click(object sender, RoutedEventArgs e) =>
-        ShowFeature("Analyse", "Analyses", "⌕", "L’analyse à la demande sera pilotée ici. L’adaptateur ClamAV et le pipeline de classification existent dans le code, mais le lancement depuis l’interface n’est pas encore disponible.");
-    private void Quarantine_Click(object sender, RoutedEventArgs e) =>
-        ShowFeature("Coffre sécurisé", "Quarantaine", "▣", "Le coffre chiffré et le journal SQLite sont en cours d’intégration. La consultation, la restauration et les contrôles d’accès depuis l’interface restent à construire.");
-    private void History_Click(object sender, RoutedEventArgs e) =>
-        ShowFeature("Événements", "Historique", "◷", "Cette page affichera les analyses, détections, événements système et actions de Sentinel. La vue historique n’est pas encore reliée à la base de données.");
-    private void Settings_Click(object sender, RoutedEventArgs e) =>
-        ShowFeature("Configuration", "Paramètres", "⚙", "Les paramètres de protection, les exclusions, les préférences de confidentialité et les options de démarrage seront regroupés ici. Aucun réglage de protection n’est actuellement modifiable.");
+    private void Protection_Click(object sender, RoutedEventArgs e) { ShowFeature("Protection", "Protection", "◇", "Le futur centre de protection regroupera l’état des modules, la surveillance des fichiers et les détections. Le moteur temps réel n’est pas actif dans cette préversion."); SetActiveNavigation(ProtectionNav); }
+    private void Scan_Click(object sender, RoutedEventArgs e) { ShowFeature("Analyses", "Analyses", "⌕", "L’analyse à la demande sera pilotée ici. L’adaptateur ClamAV et le pipeline de classification existent dans le projet, mais le lancement depuis l’interface n’est pas encore disponible."); SetActiveNavigation(ScanNav); }
+    private void Quarantine_Click(object sender, RoutedEventArgs e) { ShowFeature("Quarantaine", "Quarantaine", "▤", "Le coffre chiffré et le journal SQLite sont en cours d’intégration. La consultation, la restauration et les contrôles d’accès depuis l’interface restent à construire."); SetActiveNavigation(QuarantineNav); }
+    private void History_Click(object sender, RoutedEventArgs e) { ShowFeature("Historique", "Historique", "◷", "Cette page affichera les analyses, détections, événements système et actions de Sentinel. La vue historique n’est pas encore reliée à la base de données."); SetActiveNavigation(HistoryNav); }
+    private void Settings_Click(object sender, RoutedEventArgs e) { ShowFeature("Paramètres", "Paramètres", "⚙", "Les préférences, les exclusions, la confidentialité et les options de démarrage seront regroupées ici. Aucun réglage de protection n’est actuellement modifiable."); SetActiveNavigation(SettingsNav); }
     
     private sealed record StatusResponse(int Version, bool Success, string Status, DateTimeOffset? StartedAtUtc, string? Error, SystemSnapshot? Snapshot);
     private sealed record SystemSnapshot(DateTimeOffset CapturedAtUtc, double? CpuLoadPercent, double? CpuTemperatureCelsius, double? GpuLoadPercent, double? GpuTemperatureCelsius, double? MemoryUsedPercent);
