@@ -20,7 +20,7 @@ try {
     try {
         $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
         $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-        $graphics.Clear([System.Drawing.Color]::Transparent
+        $graphics.Clear([System.Drawing.Color]::Transparent)
         $scale = [Math]::Min(232.0 / $logoImage.Width, 232.0 / $logoImage.Height)
         $width = [int][Math]::Round($logoImage.Width * $scale)
         $height = [int][Math]::Round($logoImage.Height * $scale)
