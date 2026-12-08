@@ -116,6 +116,9 @@ public partial class MainWindow : Window
     private void Settings_Click(object sender, RoutedEventArgs e) =>
         ShowFeature("Configuration", "Paramètres", "⚙", "Les paramètres de protection, les exclusions, les préférences de confidentialité et les options de démarrage seront regroupés ici. Aucun réglage de protection n’est actuellement modifiable.");
     
+    private void UserSpace_Click(object sender, RoutedEventArgs e) =>
+        ShowFeature("Compte", "Espace utilisateur", "◎", "Cet espace rassemblera les informations de compte et les préférences Sentinel. Le compte en ligne, la connexion et la synchronisation ne sont pas encore disponibles.");
+
     private sealed record StatusResponse(int Version, bool Success, string Status, DateTimeOffset? StartedAtUtc, string? Error, SystemSnapshot? Snapshot);
     private sealed record SystemSnapshot(DateTimeOffset CapturedAtUtc, double? CpuLoadPercent, double? CpuTemperatureCelsius, double? GpuLoadPercent, double? GpuTemperatureCelsius, double? MemoryUsedPercent);
 }
