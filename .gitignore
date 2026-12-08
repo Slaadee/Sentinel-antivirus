@@ -6,3 +6,9 @@
 !.env.example
 *.sqlite
 *.db
+
+/src/Sentinel.UI/Assets/SentinelLogo.png
+/src/Sentinel.UI/Assets/Sentinel.ico
+/installer/SentinelWizardImage.bmp
+/installer/SentinelWizardSmallImage.bmp
+/artifacts/
