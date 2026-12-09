@@ -3,6 +3,7 @@ using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 
 namespace Sentinel.UI;
@@ -92,6 +93,8 @@ public partial class MainWindow : Window
         PageTitle.Text = "Vue d’ensemble";
         DashboardPage.Visibility = Visibility.Visible;
         FeaturePage.Visibility = Visibility.Collapsed;
+        StudioPage.Visibility = Visibility.Collapsed;
+        AccountPage.Visibility = Visibility.Collapsed;
         SetActiveNavigation(DashboardNav);
     }
 
@@ -107,11 +110,13 @@ public partial class MainWindow : Window
         FeatureStatus.Text = title == "Protection" ? "Pas de protection active" : "En développement";
         DashboardPage.Visibility = Visibility.Collapsed;
         FeaturePage.Visibility = Visibility.Visible;
+        StudioPage.Visibility = Visibility.Collapsed;
+        AccountPage.Visibility = Visibility.Collapsed;
     }
 
     private void SetActiveNavigation(Button active)
     {
-        foreach (var button in new[] { DashboardNav, ProtectionNav, ScanNav, QuarantineNav, HistoryNav, SettingsNav })
+        foreach (var button in new[] { DashboardNav, ProtectionNav, ScanNav, QuarantineNav, HistoryNav, StudioNav, SettingsNav, AccountNav })
         {
             button.Background = button == active ? new SolidColorBrush(Color.FromRgb(34, 51, 47)) : Brushes.Transparent;
             button.Foreground = button == active ? Brushes.White : new SolidColorBrush(Color.FromRgb(174, 185, 194));
@@ -124,6 +129,26 @@ public partial class MainWindow : Window
     private void Quarantine_Click(object sender, RoutedEventArgs e) { ShowFeature("Quarantaine", "Quarantaine", "▤", "Le coffre chiffré et le journal SQLite sont en cours d’intégration. La consultation, la restauration et les contrôles d’accès depuis l’interface restent à construire."); SetActiveNavigation(QuarantineNav); }
     private void History_Click(object sender, RoutedEventArgs e) { ShowFeature("Historique", "Historique", "◷", "Cette page affichera les analyses, détections, événements système et actions de Sentinel. La vue historique n’est pas encore reliée à la base de données."); SetActiveNavigation(HistoryNav); }
     private void Settings_Click(object sender, RoutedEventArgs e) { ShowFeature("Paramètres", "Paramètres", "⚙", "Les préférences, les exclusions, la confidentialité et les options de démarrage seront regroupées ici. Aucun réglage de protection n’est actuellement modifiable."); SetActiveNavigation(SettingsNav); }
+    private void Studio_Click(object sender, RoutedEventArgs e)
+    {
+        PageEyebrow.Text = "SENTINEL / STUDIO";
+        PageTitle.Text = "Studio";
+        DashboardPage.Visibility = Visibility.Collapsed;
+        FeaturePage.Visibility = Visibility.Collapsed;
+        StudioPage.Visibility = Visibility.Visible;
+        AccountPage.Visibility = Visibility.Collapsed;
+        SetActiveNavigation(StudioNav);
+    }
+    private void Account_Click(object sender, RoutedEventArgs e)
+    {
+        PageEyebrow.Text = "SENTINEL / COMPTE";
+        PageTitle.Text = "Espace utilisateur";
+        DashboardPage.Visibility = Visibility.Collapsed;
+        FeaturePage.Visibility = Visibility.Collapsed;
+        StudioPage.Visibility = Visibility.Collapsed;
+        AccountPage.Visibility = Visibility.Visible;
+        SetActiveNavigation(AccountNav);
+    }
     
     private sealed record StatusResponse(int Version, bool Success, string Status, DateTimeOffset? StartedAtUtc, string? Error, SystemSnapshot? Snapshot);
     private sealed record SystemSnapshot(DateTimeOffset CapturedAtUtc, double? CpuLoadPercent, double? CpuTemperatureCelsius, double? GpuLoadPercent, double? GpuTemperatureCelsius, double? MemoryUsedPercent);

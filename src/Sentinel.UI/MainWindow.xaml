@@ -37,7 +37,8 @@
             <Viewbox Width="35" Height="39" Stretch="Uniform"><Canvas Width="38" Height="42">
               <Path Data="M19,1 L35,7 L34,22 C33,31 27,37 19,41 C11,37 5,31 4,22 L3,7 Z" Fill="#E9F3EF"/>
               <Path Data="M19,7 L29,11 L28,22 C27,28 23,32 19,35 C15,32 11,28 10,22 L9,11 Z" Fill="#087E68"/>
-              <Path Data="M14,20 L18,24 L25,16" Stroke="#FFFFFF" StrokeThickness="2.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+              <Path Data="M14,16 L14,20 L19,22 L19,28 M24,15 L24,19 L19,22 M14,28 L17,28 M22,15 L25,15" Stroke="#FFFFFF" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+              <Ellipse Canvas.Left="12" Canvas.Top="14" Width="3" Height="3" Fill="#FFFFFF"/><Ellipse Canvas.Left="22.5" Canvas.Top="13" Width="3" Height="3" Fill="#FFFFFF"/><Ellipse Canvas.Left="17.5" Canvas.Top="27" Width="3" Height="3" Fill="#FFFFFF"/><Ellipse Canvas.Left="12.5" Canvas.Top="26.5" Width="3" Height="3" Fill="#FFFFFF"/>
             </Canvas></Viewbox>
             <StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="SENTINEL" FontSize="16" FontWeight="Bold" Foreground="#F4F7F8"/><TextBlock Text="PC SECURITY" FontSize="9" Foreground="#82919B" Margin="1,3,0,0"/></StackPanel>
           </StackPanel>
@@ -47,8 +48,10 @@
           <Button x:Name="ScanNav" Style="{StaticResource NavButton}" Click="Scan_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⌕" Width="30" FontSize="19"/><TextBlock Text="Analyses" VerticalAlignment="Center"/></StackPanel></Button>
           <Button x:Name="QuarantineNav" Style="{StaticResource NavButton}" Click="Quarantine_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="▤" Width="30" FontSize="15"/><TextBlock Text="Quarantaine" VerticalAlignment="Center"/></StackPanel></Button>
           <Button x:Name="HistoryNav" Style="{StaticResource NavButton}" Click="History_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="◷" Width="30" FontSize="16"/><TextBlock Text="Historique" VerticalAlignment="Center"/></StackPanel></Button>
+          <Button x:Name="StudioNav" Style="{StaticResource NavButton}" Click="Studio_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⌁" Width="30" FontSize="18"/><TextBlock Text="Studio" VerticalAlignment="Center"/></StackPanel></Button>
           <TextBlock Text="PRÉFÉRENCES" FontSize="9" Foreground="#74838D" FontWeight="SemiBold" Margin="9,29,0,10"/>
           <Button x:Name="SettingsNav" Style="{StaticResource NavButton}" Click="Settings_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⚙" Width="30" FontSize="15"/><TextBlock Text="Paramètres" VerticalAlignment="Center"/></StackPanel></Button>
+          <Button x:Name="AccountNav" Style="{StaticResource NavButton}" Click="Account_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="○" Width="30" FontSize="17"/><TextBlock Text="Espace utilisateur" VerticalAlignment="Center"/></StackPanel></Button>
         </StackPanel>
         <Border DockPanel.Dock="Bottom" BorderBrush="#34434C" BorderThickness="0,1,0,0" Padding="4,15,4,0" Margin="0,18,0,0">
           <StackPanel><TextBlock Text="SENTINEL PREVIEW" FontSize="9" Foreground="#92A09F" FontWeight="SemiBold"/><TextBlock Text="Version de développement" FontSize="11" Foreground="#D3DADD" Margin="0,6,0,3"/><TextBlock Text="Les modules en construction sont indiqués dans l’application." FontSize="10" Foreground="#87949D" TextWrapping="Wrap" LineHeight="16"/></StackPanel>
@@ -103,6 +106,35 @@
               <Border Style="{StaticResource Card}" Padding="19" Margin="0,0,8,0"><StackPanel><TextBlock Text="ÉTAT ACTUEL" FontSize="9" Foreground="#7B8992" FontWeight="SemiBold"/><TextBlock x:Name="FeatureStatus" Text="En construction" FontSize="16" FontWeight="SemiBold" Foreground="#26343D" Margin="0,8,0,4"/><TextBlock Text="La préversion indique explicitement les fonctions qui ne sont pas encore disponibles." TextWrapping="Wrap" FontSize="11" Foreground="#7B8992" LineHeight="17"/></StackPanel></Border>
               <Border Grid.Column="1" Style="{StaticResource Card}" Padding="19" Margin="8,0,0,0"><StackPanel><TextBlock Text="PRINCIPE DE CONCEPTION" FontSize="9" Foreground="#7B8992" FontWeight="SemiBold"/><TextBlock Text="Clarté et contrôle utilisateur" FontSize="14" FontWeight="SemiBold" Foreground="#26343D" Margin="0,8,0,4"/><TextBlock Text="Les verdicts, incertitudes et actions réversibles seront présentés sans alarmisme." TextWrapping="Wrap" FontSize="11" Foreground="#7B8992" LineHeight="17"/></StackPanel></Border>
             </Grid>
+          </StackPanel>
+
+          <StackPanel x:Name="StudioPage" Visibility="Collapsed">
+            <TextBlock Text="SENTINEL / STUDIO" FontSize="9" Foreground="#087E68" FontWeight="SemiBold"/>
+            <TextBlock Text="Studio" FontSize="26" FontWeight="SemiBold" Foreground="#18242E" Margin="0,5,0,5"/>
+            <TextBlock Text="Un espace pensé pour jouer et créer sans perdre de vue les performances du PC." TextWrapping="Wrap" Foreground="#71808A" FontSize="13" MaxWidth="760" LineHeight="20" Margin="0,0,0,22"/>
+            <Border Style="{StaticResource Card}" Padding="22" Margin="0,0,0,16"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <Border Width="38" Height="38" Background="#EAF4F0" CornerRadius="8"><TextBlock Text="⌁" FontSize="22" Foreground="#087E68" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+              <StackPanel Grid.Column="1" Margin="13,0,12,0"><TextBlock Text="Mode Jeu" FontSize="14" FontWeight="SemiBold"/><TextBlock Text="Planification des tâches non urgentes et notifications discrètes pendant une session." FontSize="12" Foreground="#71808A" TextWrapping="Wrap" Margin="0,5,0,0"/><TextBlock Text="Fonction prévue — aucun réglage appliqué à Windows." FontSize="11" Foreground="#A06C24" Margin="0,8,0,0"/></StackPanel>
+              <Border Grid.Column="2" Background="#FFF7EB" BorderBrush="#F1E2C8" BorderThickness="1" CornerRadius="5" Padding="10,6" VerticalAlignment="Top"><TextBlock Text="À VENIR" FontSize="9" FontWeight="SemiBold" Foreground="#98651F"/></Border>
+            </Grid></Border>
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Padding="19" Margin="0,0,8,0"><StackPanel><TextBlock Text="COCKPIT" FontSize="9" FontWeight="SemiBold" Foreground="#7B8992"/><TextBlock Text="Performances et capteurs" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4"/><TextBlock Text="Suivi CPU et mémoire disponible sur le tableau de bord. FPS, GPU, températures et stockage ne sont pas encore raccordés." TextWrapping="Wrap" FontSize="11" Foreground="#7B8992" LineHeight="17"/></StackPanel></Border>
+              <Border Grid.Column="1" Style="{StaticResource Card}" Padding="19" Margin="8,0,0,0"><StackPanel><TextBlock Text="OVERLAY ET CRÉATION" FontSize="9" FontWeight="SemiBold" Foreground="#7B8992"/><TextBlock Text="OBS et overlay local" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4"/><TextBlock Text="L’overlay local et la connexion OBS sont prévus. Ils ne se connectent à aucun logiciel dans cette version." TextWrapping="Wrap" FontSize="11" Foreground="#7B8992" LineHeight="17"/></StackPanel></Border>
+            </Grid>
+          </StackPanel>
+
+          <StackPanel x:Name="AccountPage" Visibility="Collapsed">
+            <TextBlock Text="SENTINEL / COMPTE" FontSize="9" Foreground="#087E68" FontWeight="SemiBold"/>
+            <TextBlock Text="Espace utilisateur" FontSize="26" FontWeight="SemiBold" Foreground="#18242E" Margin="0,5,0,5"/>
+            <TextBlock Text="Profil Sentinel et offres envisagées." FontSize="13" Foreground="#71808A" Margin="0,0,0,22"/>
+            <Border Style="{StaticResource Card}" Padding="19" Margin="0,0,0,16"><StackPanel><TextBlock Text="FORMULES À L’ÉTUDE" FontSize="9" FontWeight="SemiBold" Foreground="#7B8992"/><Grid Margin="0,12,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Border Background="#F7F9F8" BorderBrush="#E5E9EC" BorderThickness="1" CornerRadius="7" Padding="16" Margin="0,0,7,0"><StackPanel><TextBlock Text="SENTINEL ESSENTIEL" FontSize="10" FontWeight="SemiBold" Foreground="#34434C"/><TextBlock Text="Gratuit" FontSize="20" FontWeight="SemiBold" Margin="0,7,0,2"/><TextBlock Text="Fonctions locales prévues" FontSize="11" Foreground="#77858E"/><TextBlock Text="Analyses et coffre : en intégration" FontSize="10" Foreground="#77858E" Margin="0,6,0,0"/></StackPanel></Border>
+              <Border Grid.Column="1" Background="#F7F9F8" BorderBrush="#E5E9EC" BorderThickness="1" CornerRadius="7" Padding="16" Margin="7,0,0,0"><StackPanel><TextBlock Text="SENTINEL PLUS" FontSize="10" FontWeight="SemiBold" Foreground="#34434C"/><TextBlock Text="Tarif à confirmer" FontSize="18" FontWeight="SemiBold" Margin="0,9,0,2"/><TextBlock Text="Offre avancée envisagée" FontSize="11" Foreground="#77858E"/><TextBlock Text="Aucun paiement n’est disponible" FontSize="10" Foreground="#77858E" Margin="0,6,0,0"/></StackPanel></Border>
+            </Grid></StackPanel></Border>
+            <Border Style="{StaticResource Card}" Padding="19"><StackPanel><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="CRÉER UN COMPTE" FontSize="9" FontWeight="SemiBold" Foreground="#7B8992"/><TextBlock Text="Inscription non ouverte" FontSize="15" FontWeight="SemiBold" Margin="0,6,0,0"/></StackPanel><TextBlock Grid.Column="1" Text="NON CONNECTÉ" FontSize="9" Foreground="#98651F" VerticalAlignment="Center"/></Grid>
+              <TextBlock Text="Adresse e-mail" FontSize="10" Foreground="#66747E" Margin="0,15,0,5"/><TextBox IsEnabled="False" Height="36" Text="nom@exemple.fr" Padding="10,8" BorderBrush="#E0E5E8" Background="#F6F8F9"/>
+              <TextBlock Text="Aucun compte, mot de passe ou paiement n’est envoyé ni enregistré. Les services d’authentification et de facturation ne sont pas connectés." FontSize="10" Foreground="#7B8992" TextWrapping="Wrap" Margin="0,12,0,0" LineHeight="16"/>
+            </StackPanel></Border>
           </StackPanel>
         </Grid>
       </ScrollViewer>

@@ -7,5 +7,6 @@
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <ProjectReference Include="..\Sentinel.Contracts\Sentinel.Contracts.csproj" />
+    <Resource Include="Assets\sentinel-mark.svg" />
   </ItemGroup>
 </Project>
